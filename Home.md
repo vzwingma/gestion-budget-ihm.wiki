@@ -7,7 +7,7 @@ L'application est partagée en 2 parties :
     - Wiki : [ici](https://github.com/vzwingma/gestion-budget-services/wiki)
 
 ## Historique d'architecture
-- [Evolution de la solution](https://github.com/vzwingma/gestion-budget-communs/wiki/Historique-de-l'Architecture)
+- [Evolution de la solution](wiki/Historique-de-l'Architecture)
 
 ## Conception
 - [Conception globale](ConceptionIHM)
