@@ -9,6 +9,13 @@ Plus qu'une application de suivi de mon budget, ce projet est un bac à sable po
 
 Les paragraphes ci dessous présentent (de bas en haut) toutes les évolutions de la solution depuis ses débuts en 2015
 
+## v17 : MicroServices Java 11, Front en React et Authentification OAuth2 
+
+![Deploiement17](img/11_deploiementMs11-React-ELK_OAuth2.png)
+
+- La v17 voit la migration du Front-end vers React
+- La partie Back-end a suivi les versions des frameworks, notamment vers Spring Boot 2.4
+
 ## v12 : MicroServices Java 11 et Authentification OAuth2 
 
 ![Deploiement12](img/10_deploiementMs11-ELK_OAuth2.png)
