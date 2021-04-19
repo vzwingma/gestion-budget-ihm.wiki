@@ -1,0 +1,23 @@
+@startuml C1
+!includeurl https://raw.githubusercontent.com/RicardoNiepel/C4-PlantUML/release/1-0/C4_Context.puml
+
+/' Utilisateurs '/
+Person(userAlias, "Utilisateur")
+
+/' Application '/
+System(C1App, "Application\nBudgets")
+System(C1Logs, "Logs")
+SystemDb(C1BDD, "Persistance")
+
+/' OAuth '/
+System_Ext(GitHub, "GitHub", "OAUth2 Server")
+
+/' Relations '/
+Rel(userAlias, C1App, "Utilise")
+Rel(C1App, C1Logs, "Envoie les logs")
+
+Rel(C1App, C1BDD, "Persiste les données")
+
+Rel(C1App, GitHub, "Authentifie les utilisateurs")
+
+@enduml

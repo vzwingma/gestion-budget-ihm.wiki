@@ -1,0 +1,49 @@
+@startuml C2_budget
+!includeurl https://raw.githubusercontent.com/RicardoNiepel/C4-PlantUML/release/1-0/C4_Container.puml
+
+Person(userAlias, "Utilisateur")
+
+
+System_Boundary(C1-App, "Application Budgets"){
+
+    Container_Boundary("C2-Front", "Front-end"){
+        Container(containerFront, "IHM", "Vaadin", "Front-end\nde l'application")
+        Rel(userAlias, containerFront, "Label", "HTTPS/REST")
+    }
+
+    Container_Boundary("C2-MS", "Microservices Back-end"){
+        Container(containerMSB, "Budgets", "Spring Boot", "µService Budgets")
+        Container(containerMSC, "Comptes", "Spring Boot", "µService Comptes")
+        Container(containerMSU, "Utilisateurs", "Spring Boot", "µService Utilisateurs")
+        Container(containerMSP, "Paramétrages", "Spring Boot", "µService Paramétrages")
+    }
+
+    Rel(containerFront, containerMSB, "Budgets\net opérations", "HTTPS/REST")
+    Rel(containerFront, containerMSC, "Comptes\nbancaires", "HTTPS/REST")
+    Rel(containerFront, containerMSP, "Catégories\nd'opérations", "HTTPS/REST")
+    Rel(containerFront, containerMSU, "Utilisateurs", "HTTPS/REST")
+
+    Rel(containerMSB, containerMSC, "Comptes\nbancaires", "HTTPS/REST")
+    Rel(containerMSB, containerMSP, "Catégories\nd'opérations", "HTTPS/REST")
+}
+
+System_Boundary(C1-BDD, "Persistance"){
+    ContainerDb(nosqlB, "Budgets Data Store", "MongoDB Atlas", "Stocke les opérations")
+    ContainerDb(nosqlC, "Comptes Data Store", "MongoDB Atlas", "Stocke les comptes")
+    ContainerDb(nosqlU, "Utilisateurs Data Store", "MongoDB Atlas", "Stocke les utilisateurs")
+    ContainerDb(nosqlP, "Parametrages Data Store", "MongoDB Atlas", "Stocke les paramétrages")
+
+    Rel(containerMSB, nosqlB, "Budgets\netopération", "HTTPS/REST")
+    Rel(containerMSC, nosqlC, "Comptes\nbancaires", "HTTPS/REST")
+    Rel(containerMSU, nosqlU, "Utilisateurs", "HTTPS/REST")
+    Rel(containerMSP, nosqlP, "Catégories\opérations", "HTTPS/REST")
+}
+
+System_Ext(gitHub, "GitHub", "OAUth2 Server")
+    Rel(containerMSB, gitHub, "Valide \ntoken OAuth2", "HTTPS/REST")
+    Rel(containerMSC, gitHub, "Valide \ntoken OAuth2", "HTTPS/REST")
+    Rel(containerMSU, gitHub, "Valide \ntoken OAuth2", "HTTPS/REST")
+    Rel(containerMSP, gitHub, "Valide \ntoken OAuth2", "HTTPS/REST")
+    Rel(containerFront, gitHub, "Récupère\ntoken OAuth2", "HTTPS/REST")
+
+@enduml

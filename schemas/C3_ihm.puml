@@ -1,0 +1,31 @@
+@startuml C3_ihm
+!includeurl https://raw.githubusercontent.com/RicardoNiepel/C4-PlantUML/release/1-0/C4_Component.puml
+
+Person(userAlias, "Utilisateur")
+
+
+System_Boundary(C1-App, "Application Budgets"){
+
+    Container_Boundary("C2-Front", "Front-end"){
+        Container(containerFront, "IHM", "Vaadin", "Front-end\nde l'application")
+        Rel(userAlias, containerFront, "Label", "HTTPS/REST")
+    }
+
+    Container_Boundary("C2-MS", "Microservices Back-end"){
+        Container(containerMSB, "Budgets", "Spring Boot", "µService Budgets")
+        Container(containerMSC, "Comptes", "Spring Boot", "µService Comptes")
+        Container(containerMSU, "Utilisateurs", "Spring Boot", "µService Utilisateurs")
+        Container(containerMSP, "Paramétrages", "Spring Boot", "µService Paramétrages")
+    }
+
+    Rel(containerFront, containerMSB, "Budgets\net opérations", "HTTPS/REST")
+    Rel(containerFront, containerMSC, "Comptes\nbancaires", "HTTPS/REST")
+    Rel(containerFront, containerMSP, "Catégories\nd'opérations", "HTTPS/REST")
+    Rel(containerFront, containerMSU, "Utilisateurs", "HTTPS/REST")
+}
+
+
+System_Ext(gitHub, "GitHub", "OAUth2 Server")
+    Rel(containerFront, gitHub, "Récupère\ntoken OAuth2", "HTTPS/REST")
+
+@enduml

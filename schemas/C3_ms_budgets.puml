@@ -1,0 +1,47 @@
+@startuml C3_microservice_operations
+!includeurl https://raw.githubusercontent.com/RicardoNiepel/C4-PlantUML/release/1-0/C4_Component.puml
+
+
+System_Boundary(C1-App, "Application Budgets"){
+
+    Container_Boundary(C2-Front, "Front-end"){
+        Container(containerFront, "IHM", "Vaadin", "Front-end\nde l'application")
+    }
+
+    Container_Boundary(C2-MSU, "Microservice Opérations"){
+        Component(componentMSUAPI, "API", "Spring MVC", "Application Provider Interface")
+        Component(componentMSUHexa, "Métier Opérations", "Spring", "Business")
+        Component(componentMSUSPI, "Operations\nDatabaseAdaptor", "Spring JPA", "Service Provider Interface")
+        Component(componentMSCSPI, "Comptes\nServiceAdaptator", "Spring MVC", "Service Provider Interface")
+        Component(componentMSPSPI, "Paramétrages\nService Adaptator", "Spring MVC", "Service Provider Interface")
+
+        Rel(componentMSUAPI, componentMSUHexa, "", "")
+        Rel(componentMSUHexa, componentMSUSPI, "", "")
+        Rel(componentMSUHexa, componentMSCSPI, "", "")
+        Rel(componentMSUHexa, componentMSPSPI, "", "")
+    }
+
+    Container_Boundary(C2-MSC, "Microservice Comptes"){
+        Container(containerMSC, "Comptes", "Spring Boot", "µService Budgets")
+    }
+    
+    Container_Boundary(C2-MSB, "Microservice Paramétrages"){
+        Container(containerMSP, "Paramétrages", "Spring Boot", "µService Budgets")
+    }
+    Rel(containerFront, componentMSUAPI, "Opérations", "HTTPS/REST")
+    Rel(componentMSCSPI, containerMSC, "Comtpes", "HTTPS/REST")
+    Rel(componentMSPSPI, containerMSP, "Catégories\nd'opérations", "HTTPS/REST")
+}
+
+
+System_Boundary(C1-BDD, "Persistance"){
+    ContainerDb(nosqlU, "Parametrages Data Store", "MongoDB Atlas", "Stocke les \nOpérations")
+
+    Rel(componentMSUSPI, nosqlU, "Opérations", "HTTPS/REST")
+}
+
+System_Ext(gitHub, "GitHub", "OAUth2 Server")
+    Rel(componentMSUAPI, gitHub, "Valide \ntoken OAuth2", "HTTPS/REST")
+
+
+@enduml

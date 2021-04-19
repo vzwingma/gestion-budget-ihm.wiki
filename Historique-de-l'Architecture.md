@@ -1,0 +1,82 @@
+# Historique des architectures
+
+Plus qu'une application de suivi de mon budget, ce projet est un bac à sable pour que j'expérimente : 
+- les architectures (monolithe, µServices)
+- les infrastrustructures (standalone, conteneur, cloud)
+- les implémentations (Vaadin, Spring, Spring Boot, ELK)
+- les migrations techniques (upgrade de version, découpage modulaire)
+- les migrations de données (changement de schéma, de modèle)
+
+Les paragraphes ci dessous présentent (de bas en haut) toutes les évolutions de la solution depuis ses débuts en 2015
+
+## v12 : MicroServices Java 11 et Authentification OAuth2 
+
+![Deploiement12](img/10_deploiementMs11-ELK_OAuth2.png)
+
+- La v12 voit la migration vers Vaadin 12, qui profite de l'intégration avec Spring Boot.
+- L'authentification est déléguée à GitHub via le protocole OpenID Connect (OAuth2)
+- Le modèle de données en MongoDB a été repensé et les documents sont définis en fonction des besoins
+
+## v11.2 : MicroServices Java 11 et Stack ELK en local avec Kubernetes
+
+![Deploiement11.2](img/09_deploiementK8S-Ms-ELK.png)
+
+- La v11.2 utilise l'orchestrateur Kubernetes pour faire le déploiement et le suivi du cycle de vie des composants
+
+## v11.1 : MicroServices Java 11 et Stack ELK en local avec docker-compose 
+
+![Deploiement11.1](img/08_deploiementMs11-ELK.png)
+
+- La v11.1 ajoute la Stack ELK dans l'architecture pour avoir des tableaux de bord de suivi des API (nombres d'appels, codes retours, actions métier réalisées)
+- La facturation sur MassiveGrid étant élevée par l'usage des nombreux conteneurs, le déploiement (re)devient local et est défini par docker-compose 
+
+## v11.0 : MicroServices Java 11 sur MassiveGrid
+
+![Deploiement11](img/07_deploiementMicroservices11MassiveGrid.png)
+
+- La v11.0 voit les composants migrer sur Java 11. L'architecture logique et logicielle est identique, et les composants sont déployés sur des conteneurs Tomcat 9.0.30 et Tomcat Embeded 9 sur OpenJDK 11.
+
+## v8.0 : MicroServices sur MassiveGrid
+
+![Deploiement8](img/06_deploiementMicroservicesMassiveGrid.png)
+
+- A partir de la v8.0, le back-end est découpé en 4 micro-services, chacun responsable d'une partie des données. Leur socle technique est migré vers Spring Boot 2.
+
+## v7.3 : Architecture SOA sur la plateforme MassiveGrid & Atlas
+
+![Deploiement7.3](img/05_deploiementMassiveGridAtlas.png)
+
+- A partir de la v7.3, les données de l'application sont hébergées sur la plateforme SaaS MongoDB/Atlas. (MLab étant racheté par MongoDB) 
+- L'architecture est inchangée.
+
+## v7.2 : Architecture SOA sur la plateforme MassiveGrid & MLab
+
+![DeploiementMassiveGrid](img/04_deploiementMassiveGrid.png)
+
+- A partir de la v7.2, l'application est hébergée sur la plateforme MassiveGrid. (La durée de vie des comptes Openshift n'étant plus que de 60j) 
+
+## v7.0 - v7.1 : Architecture SOA sur OpenShift v3
+
+![Deploiement2Parts](img/03_deploiement2Phases.png)
+
+- La v7 initie la migration vers une architecture micro services, en découpant le Front Vaadin du Back en Java, avec des API RESTful en interface. Les deux conteneurs sont hébergés sur la plateforme OpenShift v3
+
+## v3 à v6 : Architecture monolithique sur le cloud OpenShift v2
+
+![Monolith](img/02_deploiementMonolith.png)
+
+- A partir de la v3, l'application est ensuite hébergée sur la plateforme OpenShift v2. La base de données est toujours sur MLab.
+
+- La v4 migre vers la version 7.5 du framework Vaadin
+
+- La v5 concerne la modification de l'algorithme de chiffrement des données dans la base de données.
+
+- La v5.2 migre l'application vers la plateforme OpenShift v3. L'architecture est très similaire au schéma ci dessus, si ce n'est que le socle est orchestré par K8S
+
+- La v6 migre vers la version 8 du framework Vaadin
+
+## v1 à v2 : Architecture monolithique en Local
+
+![Local](img/01_deploiementLocal.png)
+
+- Jusqu'à la v2, l'application est monolithique dans des conteneurs docker sur une VM locale. La base de données MongoDB est d'abord hébergée dans un conteneur docker puis sur une DBaaS MLab.com
