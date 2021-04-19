@@ -7,7 +7,7 @@ Person(userAlias, "Utilisateur")
 System_Boundary(C1-App, "Application Budgets"){
 
     Container_Boundary("C2-Front", "Front-end"){
-        Container(containerFront, "IHM", "Vaadin", "Front-end\nde l'application")
+        Container(containerFront, "IHM", "React", "Front-end\nde l'application")
         Rel(userAlias, containerFront, "Label", "HTTPS/REST")
     }
 
