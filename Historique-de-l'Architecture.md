@@ -3,11 +3,17 @@
 Plus qu'une application de suivi de mon budget, ce projet est un bac à sable pour que j'expérimente : 
 - les architectures (monolithe, µServices)
 - les infrastrustructures (standalone, conteneur, cloud)
-- les implémentations (Vaadin, Spring, Spring Boot, ELK)
+- les implémentations (Vaadin, Spring, Spring Boot, Quarkus)
 - les migrations techniques (upgrade de version, découpage modulaire)
 - les migrations de données (changement de schéma, de modèle)
 
 Les paragraphes ci dessous présentent (de bas en haut) toutes les évolutions de la solution depuis ses débuts en 2015
+
+## v18 : MicroServices Java 17, Front-end en React, Back-end en Quarkus et Authentification OAuth2
+
+![Deploiement18](img/12_deploiementMs17-React-Quarkus_OAuth2.png)
+
+- La v18 voit la migration du Back-end vers Quarkus, et une migration Java 17
 
 ## v17 : MicroServices Java 11, Front en React et Authentification OAuth2 
 
