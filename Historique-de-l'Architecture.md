@@ -23,6 +23,7 @@ Les paragraphes ci dessous présentent (de bas en haut) toutes les évolutions d
 
 - La v17 voit la migration du Front-end vers React 17
 - La partie Back-end a suivi les versions des frameworks, notamment vers Spring Boot 2.4
+- Le déploiement Kubernetes n'est pas nécessaire. RRetour à un déploiement `docker-compose`
 
 ## v12 : MicroServices Java 11 et Authentification OAuth2 
 
