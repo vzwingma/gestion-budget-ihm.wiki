@@ -7,24 +7,24 @@ Person(userAlias, "Utilisateur")
 System_Boundary(C1-App, "Application Budgets"){
 
     Container_Boundary("C2-Front", "Front-end"){
-        Container(containerFront, "IHM", "Vaadin", "Front-end\nde l'application")
+        Container(containerFront, "IHM", "React 18", "Front-end\nde l'application")
         Rel(userAlias, containerFront, "Label", "HTTPS/REST")
     }
 
     Container_Boundary("C2-MS", "Microservices Back-end"){
-        Container(containerMSB, "Budgets", "Spring Boot", "µService Budgets")
-        Container(containerMSC, "Comptes", "Spring Boot", "µService Comptes")
-        Container(containerMSU, "Utilisateurs", "Spring Boot", "µService Utilisateurs")
-        Container(containerMSP, "Paramétrages", "Spring Boot", "µService Paramétrages")
+        Container(containerMSB, "Budgets", "Quarkus 2.15", "µService Budgets")
+        Container(containerMSC, "Comptes", "Quarkus 2.15", "µService Comptes")
+        Container(containerMSU, "Utilisateurs", "Quarkus 2.15", "µService Utilisateurs")
+        Container(containerMSP, "Paramétrages", "Quarkus 2.15", "µService Paramétrages")
     }
 
-    Rel(containerFront, containerMSB, "Budgets\net opérations", "HTTPS/REST")
-    Rel(containerFront, containerMSC, "Comptes\nbancaires", "HTTPS/REST")
-    Rel(containerFront, containerMSP, "Catégories\nd'opérations", "HTTPS/REST")
-    Rel(containerFront, containerMSU, "Utilisateurs", "HTTPS/REST")
+    Rel(containerFront, containerMSB, "Budgets\net opérations", "HTTPS/REST + JWT id_token")
+    Rel(containerFront, containerMSC, "Comptes\nbancaires", "HTTPS/REST + JWT id_token")
+    Rel(containerFront, containerMSP, "Catégories\nd'opérations", "HTTPS/REST + JWT id_token")
+    Rel(containerFront, containerMSU, "Utilisateurs", "HTTPS/REST + JWT id_token")
 
-    Rel(containerMSB, containerMSC, "Comptes\nbancaires", "HTTPS/REST")
-    Rel(containerMSB, containerMSP, "Catégories\nd'opérations", "HTTPS/REST")
+    Rel(containerMSB, containerMSC, "Comptes\nbancaires", "HTTPS/REST + JWT id_token")
+    Rel(containerMSB, containerMSP, "Catégories\nd'opérations", "HTTPS/REST + JWT id_token")
 }
 
 System_Boundary(C1-BDD, "Persistance"){
@@ -39,11 +39,7 @@ System_Boundary(C1-BDD, "Persistance"){
     Rel(containerMSP, nosqlP, "Catégories\opérations", "HTTPS/REST")
 }
 
-System_Ext(gitHub, "GitHub", "OAUth2 Server")
-    Rel(containerMSB, gitHub, "Valide \ntoken OAuth2", "HTTPS/REST")
-    Rel(containerMSC, gitHub, "Valide \ntoken OAuth2", "HTTPS/REST")
-    Rel(containerMSU, gitHub, "Valide \ntoken OAuth2", "HTTPS/REST")
-    Rel(containerMSP, gitHub, "Valide \ntoken OAuth2", "HTTPS/REST")
-    Rel(containerFront, gitHub, "Récupère\ntoken OAuth2", "HTTPS/REST")
+System_Ext(oauth2, "Google", "OAUth2 Server")
+    Rel(containerFront, oauth2, "Récupère\nid_token OAuth2", "HTTPS/REST")
 
 @enduml

@@ -5,15 +5,15 @@
 System_Boundary(C1-App, "Application Budgets"){
 
     Container_Boundary(C2-Front, "Front-end"){
-        Container(containerFront, "IHM", "Vaadin", "Front-end\nde l'application")
+        Container(containerFront, "IHM", "React 18", "Front-end\nde l'application")
     }
 
     Container_Boundary(C2-MSU, "Microservice Opérations"){
-        Component(componentMSUAPI, "API", "Spring MVC", "Application Provider Interface")
-        Component(componentMSUHexa, "Métier Opérations", "Spring", "Business")
-        Component(componentMSUSPI, "Operations\nDatabaseAdaptor", "Spring JPA", "Service Provider Interface")
-        Component(componentMSCSPI, "Comptes\nServiceAdaptator", "Spring MVC", "Service Provider Interface")
-        Component(componentMSPSPI, "Paramétrages\nService Adaptator", "Spring MVC", "Service Provider Interface")
+        Component(componentMSUAPI, "API", "RESTeasy Reactive", "Application Provider Interface")
+        Component(componentMSUHexa, "Métier Opérations", "Quarkus/Java 17  Mutiny Reactive", "Business")
+        Component(componentMSUSPI, "Operations\nDatabaseAdaptor", "MongoDB Panache", "Service Provider Interface")
+        Component(componentMSCSPI, "Comptes\nServiceAdaptator", "Microprofile REST Client", "Service Provider Interface")
+        Component(componentMSPSPI, "Paramétrages\nService Adaptator", "Microprofile REST Client", "Service Provider Interface")
 
         Rel(componentMSUAPI, componentMSUHexa, "", "")
         Rel(componentMSUHexa, componentMSUSPI, "", "")
@@ -22,26 +22,22 @@ System_Boundary(C1-App, "Application Budgets"){
     }
 
     Container_Boundary(C2-MSC, "Microservice Comptes"){
-        Container(containerMSC, "Comptes", "Spring Boot", "µService Budgets")
+        Container(containerMSC, "Comptes", "Quarkus 2.15", "µService Budgets")
     }
     
     Container_Boundary(C2-MSB, "Microservice Paramétrages"){
-        Container(containerMSP, "Paramétrages", "Spring Boot", "µService Budgets")
+        Container(containerMSP, "Paramétrages", "Quarkus 2.15", "µService Budgets")
     }
-    Rel(containerFront, componentMSUAPI, "Opérations", "HTTPS/REST")
-    Rel(componentMSCSPI, containerMSC, "Comtpes", "HTTPS/REST")
-    Rel(componentMSPSPI, containerMSP, "Catégories\nd'opérations", "HTTPS/REST")
+    Rel(containerFront, componentMSUAPI, "Opérations", "HTTPS/REST + JWT id_token")
+    Rel(componentMSCSPI, containerMSC, "Comptes", "HTTPS/REST + JWT id_token")
+    Rel(componentMSPSPI, containerMSP, "Catégories\nd'opérations", "HTTPS/REST + JWT id_token")
 }
 
 
 System_Boundary(C1-BDD, "Persistance"){
     ContainerDb(nosqlU, "Parametrages Data Store", "MongoDB Atlas", "Stocke les \nOpérations")
 
-    Rel(componentMSUSPI, nosqlU, "Opérations", "HTTPS/REST")
+    Rel(componentMSUSPI, nosqlU, "Opérations", "mongod")
 }
-
-System_Ext(gitHub, "GitHub", "OAUth2 Server")
-    Rel(componentMSUAPI, gitHub, "Valide \ntoken OAuth2", "HTTPS/REST")
-
 
 @enduml

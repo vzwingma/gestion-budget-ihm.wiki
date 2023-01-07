@@ -10,7 +10,7 @@ System(C1Logs, "Logs")
 SystemDb(C1BDD, "Persistance")
 
 /' OAuth '/
-System_Ext(GitHub, "GitHub", "OAUth2 Server")
+System_Ext(Google, "Google", "OAUth2 Server")
 
 /' Relations '/
 Rel(userAlias, C1App, "Utilise")
@@ -18,6 +18,6 @@ Rel(C1App, C1Logs, "Envoie les logs")
 
 Rel(C1App, C1BDD, "Persiste les données")
 
-Rel(C1App, GitHub, "Authentifie les utilisateurs")
+Rel(C1App, Google, "Authentifie les utilisateurs")
 
 @enduml
