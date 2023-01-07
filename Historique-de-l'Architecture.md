@@ -14,12 +14,14 @@ Les paragraphes ci dessous présentent (de bas en haut) toutes les évolutions d
 ![Deploiement18](img/12_deploiementMs17-React-Quarkus_OAuth2.png)
 
 - La v18 voit la migration du Back-end vers Quarkus, et une migration Java 17
+- Le Front-end passe en React 18
+- L'authentification est déléguée à Google via le protocole OpenID Connect (OAuth2)
 
 ## v17 : MicroServices Java 11, Front en React et Authentification OAuth2 
 
 ![Deploiement17](img/11_deploiementMs11-React-ELK_OAuth2.png)
 
-- La v17 voit la migration du Front-end vers React
+- La v17 voit la migration du Front-end vers React 17
 - La partie Back-end a suivi les versions des frameworks, notamment vers Spring Boot 2.4
 
 ## v12 : MicroServices Java 11 et Authentification OAuth2 
