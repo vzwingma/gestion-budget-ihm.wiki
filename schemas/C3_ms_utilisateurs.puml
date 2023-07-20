@@ -5,7 +5,7 @@
 System_Boundary(C1-App, "Application Budgets"){
 
     Container_Boundary(C2-Front, "Front-end"){
-        Container(containerFront, "IHM", "React 18", "Front-end\nde l'application")
+        Container(containerFront, "IHM", "React 18.2", "Front-end\nde l'application")
     }
 
     Container_Boundary(C2-MSU, "Microservice Utilisateurs"){
