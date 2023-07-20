@@ -23,6 +23,7 @@ Les paragraphes ci dessous présentent (de bas en haut) toutes les évolutions d
 
 - La v17 voit la migration du Front-end vers React 17
 - La partie Back-end a suivi les versions des frameworks, notamment vers Spring Boot 2.4
+- La partie ELK est supprimée pour simplifier l'architecture, `docker-compose logs` est suffisant pour suivre l'activité de l'application
 
 ## v12 : MicroServices Java 11 et Authentification OAuth2 
 
@@ -31,6 +32,7 @@ Les paragraphes ci dessous présentent (de bas en haut) toutes les évolutions d
 - La v12 voit la migration vers Vaadin 12, qui profite de l'intégration avec Spring Boot.
 - L'authentification est déléguée à GitHub via le protocole OpenID Connect (OAuth2)
 - Le modèle de données en MongoDB a été repensé et les documents sont définis en fonction des besoins
+- Le déploiement Kubernetes n'est pas nécessaire. Retour à un déploiement `docker-compose`
 
 ## v11.2 : MicroServices Java 11 et Stack ELK en local avec Kubernetes
 
