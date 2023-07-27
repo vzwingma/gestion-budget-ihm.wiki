@@ -9,7 +9,11 @@ Plus qu'une application de suivi de mon budget, ce projet est un bac à sable po
 
 Les paragraphes ci dessous présentent (de bas en haut) toutes les évolutions de la solution depuis ses débuts en 2015
 
-## v18 : MicroServices Java 17, Front-end React, Back-end Quarkus et Authentification OAuth2
+## v19 : MicroServices Quarkus en serverless AWS, Front-end React 18
+
+![Deploiement19](img/13_deploiementServerless-Ms17-React-Quarkus_OAuth2.png)
+
+## v18 : MicroServices Quarkus, Front-end React 18 et Authentification OAuth2
 
 ![Deploiement18](img/12_deploiementMs17-React-Quarkus_OAuth2.png)
 
