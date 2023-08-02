@@ -24,8 +24,8 @@ Pour que le déploiement via SAM fonctionne, des paramètres sont définis dans 
 
 | Identifiant | Valeur |
 |----|----|
-| OIDC_CLIENT_ID | Le clientID vers l'authentification OAuth2 de Google (défini dans [IAM](https://us-east-1.console.aws.amazon.com/iamv2/home?region=eu-west-3#/home) ) |
-| OIDC_CLIENT_SECRET |  Le secret vers l'authentification OAuth2 de Google (défini dans [IAM](https://us-east-1.console.aws.amazon.com/iamv2/home?region=eu-west-3#/home) ) |
+| OIDC_CLIENT_ID | Le clientID vers l'authentification OAuth2 de Google (défini dans [IAM](https://console.cloud.google.com/apis/credentials/oauthclient/550431928138-edestj28rk5a0emk546p7ii28dl5boc5.apps.googleusercontent.com?hl=fr&project=budget-quarkus) ) |
+| OIDC_CLIENT_SECRET |  Le secret vers l'authentification OAuth2 de Google (défini dans [IAM][(https://us-east-1.console.aws.amazon.com/iamv2/home?region=eu-west-3#/home](https://console.cloud.google.com/apis/credentials/oauthclient/550431928138-edestj28rk5a0emk546p7ii28dl5boc5.apps.googleusercontent.com?hl=fr&project=budget-quarkus)) ) |
 | SONAR_TOKEN | Token vers [SonarCloud](https://sonarcloud.io/project/overview?id=vzwingma_gestion-budget-ihm) |
 | API_GW_API_KEY | L'ApiKey pour les appels vers l'AWS API Gateway en frontal des lambdas des backends |
 
