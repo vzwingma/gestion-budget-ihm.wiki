@@ -10,11 +10,12 @@ La description des étapes est décrite dans le fichier [Build on Master](https:
 
 Ces pipelines sont représentées dans la figure suivante : 
 
-![image](https://github.com/vzwingma/gestion-budget-serverless/assets/10505762/0983c43b-d25e-4a32-a669-0875d7728ee9)
+![image](https://github.com/vzwingma/gestion-budget-ihm/assets/10505762/1b43bde3-209a-407c-ba98-1686d7dc1a8d)
 
-- Build Communs : construit le package Java commun à tous les microservices, et prépare les [fichiers de configuration SAM](https://github.com/vzwingma/gestion-budget-serverless/tree/master/communs/src/aws-deploy)
-- Build µS : construit les packages Quarkus natifs de chacun des microservices et les packages sous forme de fonction Lambda
-- Deploy Lambda Functions : exécute le déployement sur AWS via SAM
+- Build : construit le package React de l'IHM et y injecte les [variables d'environnement](external-ressources/conf/.env.production)
+- Deploy : déploie le package sur un bucket S3
+- Lint : valide la syntaxe de tous les fichiers
+- Sonar : réalise l'analyse SONAR
 
 
 ## Configurations
@@ -23,19 +24,15 @@ Pour que le déploiement via SAM fonctionne, des paramètres sont définis dans 
 
 | Identifiant | Valeur |
 |----|----|
-| AWS_ACCESS_KEY_ID | L'identifiant de l'accès AWS (défini dans [IAM](https://us-east-1.console.aws.amazon.com/iamv2/home?region=eu-west-3#/home) ) |
-| AWS_SECRET_ACCESS_KEY | La clé de l'accès AWS (défini dans [IAM](https://us-east-1.console.aws.amazon.com/iamv2/home?region=eu-west-3#/home) ) |
-| DATABASE_NAME | Nom de la base de données |
-| DATABASE_URL | URL de la base de données |
-
-_Remarque_ : pour que la transformation SED fonctionne correctement, la variable `DATABASE_URL` doit être structurée de la façon suivante : `mongodb\+srv:\/\/<login>:<mot_de_passe>@<url_du_cluster_atlas>.mongodb.net\/?retryWrites=true\&w=majority`
-
+| OIDC_CLIENT_ID | Le clientID vers l'authentification OAuth2 de Google (défini dans [IAM](https://us-east-1.console.aws.amazon.com/iamv2/home?region=eu-west-3#/home) ) |
+| OIDC_CLIENT_SECRET |  Le secret vers l'authentification OAuth2 de Google (défini dans [IAM](https://us-east-1.console.aws.amazon.com/iamv2/home?region=eu-west-3#/home) ) |
+| SONAR_TOKEN | Token vers [SonarCloud](https://sonarcloud.io/project/overview?id=vzwingma_gestion-budget-ihm) |
+| API_GW_API_KEY | L'ApiKey pour les appels vers l'AWS API Gateway en frontal des lambdas des backends |
 
 Pour que le déploiement via SAM fonctionne, des paramètres sont définis dans la configuration `settings/variables/actions` de GitHub: 
 
 | Identifiant | Valeur |
 |----|----|
-| APP_CONFIG_URL_IHM | URL(s) de la partie IHM pour la configuration CORS |
-| APP_CONFIG_URL_BACKENDS | URL vers l'API Gateway pour les flux inter-µServices |
+| APP_CONFIG_URL_BACKENDS | URL vers l'API Gateway pour les flux vers les µServices |
 
-_Remarque_ : pour que la transformation SED fonctionne correctement, les variables `APP_CONFIG_URL_IHM` et `APP_CONFIG_URL_BACKENDS` doivent être structurées de la façon suivante : `http:\/\/localhost:3000,http:\/\/localhost:4011,,http:\/\/<nom_du_bucket_S3>\.s3-website\.eu-west-3\.amazonaws.com`
+_Remarque_ : pour que la transformation SED fonctionne correctement, la `APP_CONFIG_URL_BACKENDS` doit être structurée de la façon suivante : `https:\/\/<id api gateway>\.execute-api\.eu-west-3\.amazonaws\.com\/Prod`
