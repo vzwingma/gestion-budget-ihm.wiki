@@ -28,9 +28,9 @@ System_Boundary(C1-App, "Application Budgets"){
     Container_Boundary(C2-MSB, "Microservice Paramétrages"){
         Container(containerMSP, "Paramétrages", "Quarkus 3.2", "µService Budgets")
     }
-    Rel(containerFront, componentMSUAPI, "Opérations", "HTTPS/REST + JWT id_token")
-    Rel(componentMSCSPI, containerMSC, "Comptes", "HTTPS/REST + JWT id_token")
-    Rel(componentMSPSPI, containerMSP, "Catégories\nd'opérations", "HTTPS/REST + JWT id_token")
+    Rel(containerFront, componentMSUAPI, "Opérations", "HTTPS/REST + JWT id_token + APIKey")
+    Rel(componentMSCSPI, containerMSC, "Comptes", "HTTPS/REST + JWT id_token + APIKey")
+    Rel(componentMSPSPI, containerMSP, "Catégories\nd'opérations", "HTTPS/REST + JWT id_token + APIKey")
 }
 
 

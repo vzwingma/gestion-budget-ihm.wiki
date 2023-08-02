@@ -18,10 +18,10 @@ System_Boundary(C1-App, "Application Budgets"){
         Container(containerMSP, "Paramétrages", "Quarkus 3.2", "µService Paramétrages")
     }
 
-    Rel(containerFront, containerMSB, "Budgets\net opérations", "HTTPS/REST + JWT id_token")
-    Rel(containerFront, containerMSC, "Comptes\nbancaires", "HTTPS/REST + JWT id_token")
-    Rel(containerFront, containerMSP, "Catégories\nd'opérations", "HTTPS/REST + JWT id_token")
-    Rel(containerFront, containerMSU, "Utilisateurs", "HTTPS/REST + JWT id_token")
+    Rel(containerFront, containerMSB, "Budgets\net opérations", "HTTPS/REST + JWT id_token + APIKey")
+    Rel(containerFront, containerMSC, "Comptes\nbancaires", "HTTPS/REST + JWT id_token + APIKey")
+    Rel(containerFront, containerMSP, "Catégories\nd'opérations", "HTTPS/REST + JWT id_token + APIKey")
+    Rel(containerFront, containerMSU, "Utilisateurs", "HTTPS/REST + JWT id_token + APIKey")
 }
 
 

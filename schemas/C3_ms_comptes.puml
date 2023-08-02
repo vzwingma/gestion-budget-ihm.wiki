@@ -21,8 +21,8 @@ System_Boundary(C1-App, "Application Budgets"){
         Rel(componentMSCHexa, componentMSCSPI, "", "")
     }
 
-    Rel(containerFront, componentMSCAPI, "Comptes\nBancaires", "HTTPS/REST + JWT id_token")
-    Rel(containerMSB, componentMSCAPI, "Comptes\nBancaires", "HTTPS/REST + JWT id_token")
+    Rel(containerFront, componentMSCAPI, "Comptes\nBancaires", "HTTPS/REST + JWT id_token + APIKey")
+    Rel(containerMSB, componentMSCAPI, "Comptes\nBancaires", "HTTPS/REST + JWT id_token + APIKey")
 }
 
 
