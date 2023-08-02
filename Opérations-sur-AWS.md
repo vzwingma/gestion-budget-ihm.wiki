@@ -24,6 +24,8 @@ Pour que le déploiement via SAM fonctionne, des paramètres sont définis dans 
 
 | Identifiant | Valeur |
 |----|----|
+| AWS_ACCESS_KEY_ID | L'identifiant de l'accès AWS (défini dans [IAM](https://us-east-1.console.aws.amazon.com/iamv2/home?region=eu-west-3#/home) ) |
+| AWS_SECRET_ACCESS_KEY | La clé de l'accès AWS (défini dans [IAM](https://us-east-1.console.aws.amazon.com/iamv2/home?region=eu-west-3#/home) ) |
 | OIDC_CLIENT_ID | Le clientID vers l'authentification OAuth2 de Google (défini dans [IAM](https://console.cloud.google.com/apis/credentials/oauthclient/550431928138-edestj28rk5a0emk546p7ii28dl5boc5.apps.googleusercontent.com?hl=fr&project=budget-quarkus) ) |
 | OIDC_CLIENT_SECRET |  Le secret vers l'authentification OAuth2 de Google (défini dans [IAM][(https://us-east-1.console.aws.amazon.com/iamv2/home?region=eu-west-3#/home](https://console.cloud.google.com/apis/credentials/oauthclient/550431928138-edestj28rk5a0emk546p7ii28dl5boc5.apps.googleusercontent.com?hl=fr&project=budget-quarkus)) ) |
 | SONAR_TOKEN | Token vers [SonarCloud](https://sonarcloud.io/project/overview?id=vzwingma_gestion-budget-ihm) |
