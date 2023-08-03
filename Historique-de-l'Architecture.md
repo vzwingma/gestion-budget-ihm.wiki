@@ -2,8 +2,8 @@
 
 Plus qu'une application de suivi de mon budget, ce projet est un bac à sable pour que j'expérimente : 
 - les architectures (monolithe, µServices)
-- les infrastrustructures (standalone, conteneur, cloud)
-- les implémentations (Vaadin, Spring, Spring Boot, Quarkus)
+- les infrastrustructures (standalone, conteneur, cloud, serverless)
+- les implémentations (Vaadin, React ; Spring, Spring Boot, Quarkus)
 - les migrations techniques (upgrade de version, découpage modulaire)
 - les migrations de données (changement de schéma, de modèle)
 
@@ -12,6 +12,11 @@ Les paragraphes ci dessous présentent (de bas en haut) toutes les évolutions d
 ## v19 : MicroServices Quarkus en serverless AWS, Front-end React 18
 
 ![Deploiement19](img/13_deploiementServerless-Ms17-React-Quarkus_OAuth2.png)
+
+- la v19 est hébergée sur une solution full AWS.
+   - le front-end est stocké dans un bucket S3, et servit à l'utilisateur via CloudFront (et WAF)
+   - les microservices en back-end sont hébergées sous forme de fonctions Lambda
+   - la base de données est toujours sur Atlas
 
 ## v18 : MicroServices Quarkus, Front-end React 18 et Authentification OAuth2
 
