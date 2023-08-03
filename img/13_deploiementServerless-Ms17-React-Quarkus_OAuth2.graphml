@@ -245,7 +245,7 @@ Comptes</y:NodeLabel>
               <y:Geometry height="22.79536230400015" width="22.79536230400015" x="883.70496" y="400.6708109694475"/>
               <y:Fill color="#CCCCFF" transparent="false"/>
               <y:BorderStyle color="#000000" type="line" width="1.0"/>
-              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" hasText="false" height="4.0" horizontalTextPosition="center" iconTextGap="4" modelName="sandwich" modelPosition="s" textColor="#000000" verticalTextPosition="bottom" visible="true" width="4.0" x="9.397681152000018" y="26.79536230400015"/>
+              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" hasText="false" height="4.0" horizontalTextPosition="center" iconTextGap="4" modelName="sandwich" modelPosition="s" textColor="#000000" verticalTextPosition="bottom" visible="true" width="4.0" x="9.397681152000132" y="26.79536230400015"/>
               <y:Image alphaImage="true" refid="3"/>
             </y:ImageNode>
           </data>
@@ -267,7 +267,7 @@ Comptes</y:NodeLabel>
               <y:Geometry height="22.79536230400015" width="22.79536230400015" x="706.7108822373311" y="400.6708109694475"/>
               <y:Fill color="#CCCCFF" transparent="false"/>
               <y:BorderStyle color="#000000" type="line" width="1.0"/>
-              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" hasText="false" height="4.0" horizontalTextPosition="center" iconTextGap="4" modelName="sandwich" modelPosition="s" textColor="#000000" verticalTextPosition="bottom" visible="true" width="4.0" x="9.397681152000018" y="26.79536230400015"/>
+              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" hasText="false" height="4.0" horizontalTextPosition="center" iconTextGap="4" modelName="sandwich" modelPosition="s" textColor="#000000" verticalTextPosition="bottom" visible="true" width="4.0" x="9.397681152000132" y="26.79536230400015"/>
               <y:Image alphaImage="true" refid="3"/>
             </y:ImageNode>
           </data>
@@ -341,10 +341,10 @@ Comptes</y:NodeLabel>
         <node id="n1::n20">
           <data key="d6">
             <y:ImageNode>
-              <y:Geometry height="17.250287616000207" width="17.250287616000207" x="1020.531758960566" y="229.19009675859508"/>
-              <y:Fill color="#CCCCFF" transparent="false"/>
+              <y:Geometry height="17.250287616000207" width="17.250287616000207" x="1020.531758960566" y="238.46722611795508"/>
+              <y:Fill color="#CCCCFF" color2="#993300" transparent="false"/>
               <y:BorderStyle color="#000000" type="line" width="1.0"/>
-              <y:NodeLabel alignment="center" autoSizePolicy="content" borderDistance="0.0" fontFamily="Century Gothic" fontSize="8" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="13.80859375" horizontalTextPosition="center" iconTextGap="4" modelName="sides" modelPosition="s" textColor="#000000" verticalTextPosition="bottom" visible="true" width="19.515625" x="-1.1326686919999247" xml:space="preserve" y="17.250287616000236">18.2</y:NodeLabel>
+              <y:NodeLabel alignment="center" autoSizePolicy="content" borderDistance="0.0" fontFamily="Century Gothic" fontSize="6" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="11.3564453125" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#00E0FF" verticalTextPosition="bottom" visible="true" width="15.63671875" x="-0.5517148744451106" xml:space="preserve" y="-11.3564453125">18.2<y:LabelModel><y:SmartNodeLabelModel distance="0.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="-0.46471671050263597" labelRatioY="0.5" nodeRatioX="-0.5" nodeRatioY="-0.5" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
               <y:Image alphaImage="true" refid="6"/>
             </y:ImageNode>
           </data>
@@ -541,13 +541,12 @@ Gateway</y:NodeLabel>
       </data>
     </node>
     <node id="n16">
-      <data key="d5"/>
       <data key="d6">
         <y:ImageNode>
           <y:Geometry height="22.79536230400015" width="22.79536230400015" x="699.4707984424955" y="428.9053099099806"/>
           <y:Fill color="#CCCCFF" transparent="false"/>
           <y:BorderStyle color="#000000" type="line" width="1.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" hasText="false" height="4.0" horizontalTextPosition="center" iconTextGap="4" modelName="sandwich" modelPosition="s" textColor="#000000" verticalTextPosition="bottom" visible="true" width="4.0" x="9.397681152000132" y="26.79536230400015"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" hasText="false" height="4.0" horizontalTextPosition="center" iconTextGap="4" modelName="sandwich" modelPosition="s" textColor="#000000" verticalTextPosition="bottom" visible="true" width="4.0" x="9.397681152000018" y="26.79536230400015"/>
           <y:Image alphaImage="true" refid="16"/>
         </y:ImageNode>
       </data>
@@ -811,7 +810,7 @@ OAuth2<y:LabelModel><y:RotatedSliderEdgeLabelModel angle="0.0" autoRotationEnabl
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="-3.0453481144808165"/>
           <y:LineStyle color="#FF0000" type="line" width="1.0"/>
           <y:Arrows source="none" target="standard"/>
-          <y:EdgeLabel alignment="center" configuration="AutoFlippingLabel" distance="2.0" fontFamily="Century Gothic" fontSize="6" fontStyle="italic" hasBackgroundColor="false" hasLineColor="false" height="11.3564453125" horizontalTextPosition="center" iconTextGap="4" modelName="side_slider" preferredPlacement="anywhere" ratio="0.0" textColor="#3366FF" verticalTextPosition="bottom" visible="false" width="39.6923828125" x="-1.9999880610218952" xml:space="preserve" y="10.14841498067608">docker -links<y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
+          <y:EdgeLabel alignment="center" configuration="AutoFlippingLabel" distance="2.0" fontFamily="Century Gothic" fontSize="6" fontStyle="italic" hasBackgroundColor="false" hasLineColor="false" height="11.3564453125" horizontalTextPosition="center" iconTextGap="4" modelName="side_slider" preferredPlacement="anywhere" ratio="0.0" textColor="#3366FF" verticalTextPosition="bottom" visible="false" width="39.6923828125" x="2.000011938978105" xml:space="preserve" y="10.14841498067608">docker -links<y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
           <y:BendStyle smoothed="true"/>
         </y:PolyLineEdge>
       </data>
@@ -823,7 +822,7 @@ OAuth2<y:LabelModel><y:RotatedSliderEdgeLabelModel angle="0.0" autoRotationEnabl
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
           <y:LineStyle color="#FF0000" type="line" width="1.0"/>
           <y:Arrows source="none" target="standard"/>
-          <y:EdgeLabel alignment="center" configuration="AutoFlippingLabel" distance="2.0" fontFamily="Century Gothic" fontSize="6" fontStyle="italic" hasBackgroundColor="false" hasLineColor="false" height="11.3564453125" horizontalTextPosition="center" iconTextGap="4" modelName="side_slider" preferredPlacement="anywhere" ratio="0.0" textColor="#3366FF" verticalTextPosition="bottom" visible="false" width="39.6923828125" x="-2.000019492187448" xml:space="preserve" y="10.13211859395733">docker -links<y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
+          <y:EdgeLabel alignment="center" configuration="AutoFlippingLabel" distance="2.0" fontFamily="Century Gothic" fontSize="6" fontStyle="italic" hasBackgroundColor="false" hasLineColor="false" height="11.3564453125" horizontalTextPosition="center" iconTextGap="4" modelName="side_slider" preferredPlacement="anywhere" ratio="0.0" textColor="#3366FF" verticalTextPosition="bottom" visible="false" width="39.6923828125" x="1.9999805078125519" xml:space="preserve" y="10.13211859395733">docker -links<y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
           <y:BendStyle smoothed="true"/>
         </y:PolyLineEdge>
       </data>
