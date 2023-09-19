@@ -88,7 +88,7 @@
                       <y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/>
                     </y:ModelParameter>
                   </y:NodeLabel>
-                  <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Century Gothic" fontSize="8" fontStyle="italic" hasBackgroundColor="false" hasLineColor="false" height="13.80859375" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="19.515625" x="59.73237500000005" xml:space="preserve" y="38.30207399988288">1.23<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.5" labelRatioY="0.5" nodeRatioX="0.5" nodeRatioY="0.4071686074223396" offsetX="-4.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+                  <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Century Gothic" fontSize="8" fontStyle="italic" hasBackgroundColor="false" hasLineColor="false" height="13.80859375" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="19.515625" x="59.73237500000016" xml:space="preserve" y="38.30207399988288">1.23<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.5" labelRatioY="0.5" nodeRatioX="0.5" nodeRatioY="0.4071686074223396" offsetX="-4.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
                   <y:Shape type="roundrectangle"/>
                 </y:ShapeNode>
               </data>
@@ -120,7 +120,7 @@ Opérations</y:NodeLabel>
                   <y:Geometry height="23.036799999999886" width="27.37894971923822" x="974.9034953577992" y="251.0263064958477"/>
                   <y:Fill color="#CCCCFF" transparent="false"/>
                   <y:BorderStyle color="#000000" type="line" width="1.0"/>
-                  <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Century Gothic" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" hasText="false" height="4.0" horizontalTextPosition="center" iconTextGap="4" modelName="sandwich" modelPosition="s" textColor="#000000" verticalTextPosition="bottom" visible="true" width="4.0" x="11.689474859619168" y="27.036799999999886"/>
+                  <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Century Gothic" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" hasText="false" height="4.0" horizontalTextPosition="center" iconTextGap="4" modelName="sandwich" modelPosition="s" textColor="#000000" verticalTextPosition="bottom" visible="true" width="4.0" x="11.689474859619054" y="27.036799999999886"/>
                   <y:Image alphaImage="true" refid="1"/>
                 </y:ImageNode>
               </data>
@@ -238,7 +238,7 @@ Utilisateurs</y:NodeLabel>
                   <y:Geometry height="19.022920831999983" width="19.022920831999983" x="1016.8990129327582" y="253.0332460798477"/>
                   <y:Fill color="#CCCCFF" transparent="false"/>
                   <y:BorderStyle color="#000000" type="line" width="1.0"/>
-                  <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" hasText="false" height="4.0" horizontalTextPosition="center" iconTextGap="4" modelName="sandwich" modelPosition="s" textColor="#000000" verticalTextPosition="bottom" visible="true" width="4.0" x="7.511460415999977" y="23.02292083200001"/>
+                  <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" hasText="false" height="4.0" horizontalTextPosition="center" iconTextGap="4" modelName="sandwich" modelPosition="s" textColor="#000000" verticalTextPosition="bottom" visible="true" width="4.0" x="7.511460415999977" y="23.022920831999954"/>
                   <y:Image alphaImage="true" refid="2"/>
                 </y:ImageNode>
               </data>
@@ -249,7 +249,7 @@ Utilisateurs</y:NodeLabel>
                   <y:Geometry height="17.250287616000207" width="17.250287616000207" x="1017.7853295407581" y="238.44237469424746"/>
                   <y:Fill color="#CCCCFF" transparent="false"/>
                   <y:BorderStyle color="#000000" type="line" width="1.0"/>
-                  <y:NodeLabel alignment="center" autoSizePolicy="content" borderDistance="0.0" fontFamily="Century Gothic" fontSize="8" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="13.80859375" horizontalTextPosition="center" iconTextGap="4" modelName="sides" modelPosition="e" textColor="#000000" verticalTextPosition="bottom" visible="true" width="19.515625" x="17.250287616000264" xml:space="preserve" y="1.7208469330001037">18.2</y:NodeLabel>
+                  <y:NodeLabel alignment="center" autoSizePolicy="content" borderDistance="0.0" fontFamily="Century Gothic" fontSize="8" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="13.80859375" horizontalTextPosition="center" iconTextGap="4" modelName="sides" modelPosition="e" textColor="#000000" verticalTextPosition="bottom" visible="true" width="19.515625" x="17.25028761600015" xml:space="preserve" y="1.7208469330001037">18.2</y:NodeLabel>
                   <y:Image alphaImage="true" refid="3"/>
                 </y:ImageNode>
               </data>
@@ -461,7 +461,7 @@ Utilisateurs</y:NodeLabel>
           <y:Geometry height="22.837062144000015" width="22.837062144000015" x="718.0988329425917" y="119.87520737979017"/>
           <y:Fill color="#CCCCFF" transparent="false"/>
           <y:BorderStyle color="#000000" type="line" width="1.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" hasText="false" height="4.0" horizontalTextPosition="center" iconTextGap="4" modelName="sandwich" modelPosition="s" textColor="#000000" verticalTextPosition="bottom" visible="true" width="4.0" x="9.41853107199995" y="26.837062144000015"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" hasText="false" height="4.0" horizontalTextPosition="center" iconTextGap="4" modelName="sandwich" modelPosition="s" textColor="#000000" verticalTextPosition="bottom" visible="true" width="4.0" x="9.418531072000064" y="26.837062144000015"/>
           <y:Image alphaImage="true" refid="10"/>
         </y:ImageNode>
       </data>
@@ -472,7 +472,7 @@ Utilisateurs</y:NodeLabel>
           <y:Geometry height="22.837062144000015" width="22.837062144000015" x="733.7084083704176" y="136.49093857979014"/>
           <y:Fill color="#CCCCFF" transparent="false"/>
           <y:BorderStyle color="#000000" type="line" width="1.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" hasText="false" height="4.0" horizontalTextPosition="center" iconTextGap="4" modelName="sandwich" modelPosition="s" textColor="#000000" verticalTextPosition="bottom" visible="true" width="4.0" x="9.418531072000064" y="26.837062144000015"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" hasText="false" height="4.0" horizontalTextPosition="center" iconTextGap="4" modelName="sandwich" modelPosition="s" textColor="#000000" verticalTextPosition="bottom" visible="true" width="4.0" x="9.41853107199995" y="26.837062144000015"/>
           <y:Image alphaImage="true" refid="11"/>
         </y:ImageNode>
       </data>
@@ -579,10 +579,7 @@ OAuth2<y:LabelModel><y:RotatedSliderEdgeLabelModel angle="0.0" autoRotationEnabl
     <edge id="e6" source="n0::n0::n8" target="n5">
       <data key="d10">
         <y:PolyLineEdge>
-          <y:Path sx="0.0" sy="5.6843418860808015E-14" tx="0.0" ty="0.0">
-            <y:Point x="871.3053714107994" y="327.4142623102477"/>
-            <y:Point x="871.3053714107994" y="422.5798606470396"/>
-          </y:Path>
+          <y:Path sx="0.0" sy="5.6843418860808015E-14" tx="0.0" ty="0.0"/>
           <y:LineStyle color="#339966" type="line" width="1.0"/>
           <y:Arrows source="none" target="none"/>
           <y:BendStyle smoothed="false"/>
