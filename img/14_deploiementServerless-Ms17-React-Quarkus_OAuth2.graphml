@@ -127,7 +127,7 @@ Utilisateurs</y:NodeLabel>
                   <y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/>
                 </y:ModelParameter>
               </y:NodeLabel>
-              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Century Gothic" fontSize="8" fontStyle="italic" hasBackgroundColor="false" hasLineColor="false" height="13.80859375" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="19.515625" x="62.118140625000024" xml:space="preserve" y="43.36769209531337">3.10<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.5" labelRatioY="0.5" nodeRatioX="0.48060933145541007" nodeRatioY="0.49535342469279986" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Century Gothic" fontSize="8" fontStyle="italic" hasBackgroundColor="false" hasLineColor="false" height="13.80859375" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="19.515625" x="62.118140625000024" xml:space="preserve" y="43.36769209531337">3.11<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.5" labelRatioY="0.5" nodeRatioX="0.48060933145541007" nodeRatioY="0.49535342469279986" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
               <y:Shape type="roundrectangle"/>
             </y:ShapeNode>
           </data>
@@ -148,7 +148,7 @@ Opérations</y:NodeLabel>
                   <y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/>
                 </y:ModelParameter>
               </y:NodeLabel>
-              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Century Gothic" fontSize="8" fontStyle="italic" hasBackgroundColor="false" hasLineColor="false" height="13.80859375" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="19.515625" x="62.118140625000024" xml:space="preserve" y="43.36769209531337">3.10<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.5" labelRatioY="0.5" nodeRatioX="0.48060933145541007" nodeRatioY="0.49535342469279986" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Century Gothic" fontSize="8" fontStyle="italic" hasBackgroundColor="false" hasLineColor="false" height="13.80859375" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="19.515625" x="62.118140625000024" xml:space="preserve" y="43.36769209531337">3.11<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.5" labelRatioY="0.5" nodeRatioX="0.48060933145541007" nodeRatioY="0.49535342469279986" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
               <y:Shape type="roundrectangle"/>
             </y:ShapeNode>
           </data>
@@ -169,7 +169,7 @@ Paramétrages</y:NodeLabel>
                   <y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/>
                 </y:ModelParameter>
               </y:NodeLabel>
-              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Century Gothic" fontSize="8" fontStyle="italic" hasBackgroundColor="false" hasLineColor="false" height="13.80859375" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="19.515625" x="62.118140625000024" xml:space="preserve" y="43.36769209531337">3.10<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.5" labelRatioY="0.5" nodeRatioX="0.48060933145541007" nodeRatioY="0.49535342469279986" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Century Gothic" fontSize="8" fontStyle="italic" hasBackgroundColor="false" hasLineColor="false" height="13.80859375" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="19.515625" x="62.118140625000024" xml:space="preserve" y="43.36769209531337">3.11<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.5" labelRatioY="0.5" nodeRatioX="0.48060933145541007" nodeRatioY="0.49535342469279986" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
               <y:Shape type="roundrectangle"/>
             </y:ShapeNode>
           </data>
@@ -190,7 +190,7 @@ Comptes</y:NodeLabel>
                   <y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/>
                 </y:ModelParameter>
               </y:NodeLabel>
-              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Century Gothic" fontSize="8" fontStyle="italic" hasBackgroundColor="false" hasLineColor="false" height="13.80859375" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="19.515625" x="62.118140625000024" xml:space="preserve" y="43.36769209531337">3.10<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.5" labelRatioY="0.5" nodeRatioX="0.48060933145541007" nodeRatioY="0.49535342469279986" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Century Gothic" fontSize="8" fontStyle="italic" hasBackgroundColor="false" hasLineColor="false" height="13.80859375" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="19.515625" x="62.118140625000024" xml:space="preserve" y="43.36769209531337">3.11<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.5" labelRatioY="0.5" nodeRatioX="0.48060933145541007" nodeRatioY="0.49535342469279986" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
               <y:Shape type="roundrectangle"/>
             </y:ShapeNode>
           </data>
@@ -198,7 +198,7 @@ Comptes</y:NodeLabel>
         <node id="n1::n7">
           <data key="d6">
             <y:ImageNode>
-              <y:Geometry height="22.40806912000005" width="22.40806912000005" x="837.1929123823596" y="399.46859319024753"/>
+              <y:Geometry height="22.40806912000005" width="22.40806912000005" x="835.5151907823596" y="399.46859319024753"/>
               <y:Fill color="#CCCCFF" transparent="false"/>
               <y:BorderStyle color="#000000" type="line" width="1.0"/>
               <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" hasText="false" height="4.0" horizontalTextPosition="center" iconTextGap="4" modelName="sandwich" modelPosition="s" textColor="#000000" verticalTextPosition="bottom" visible="true" width="4.0" x="9.204034559999968" y="26.40806912000005"/>
@@ -691,7 +691,7 @@ OAuth2<y:LabelModel><y:RotatedSliderEdgeLabelModel angle="0.0" autoRotationEnabl
         <y:PolyLineEdge>
           <y:Path sx="-0.9485355706649443" sy="-11.387682456167909" tx="-10.999812098431107" ty="-0.7805360990015515">
             <y:Point x="747.3863466666662" y="503.91864484474365"/>
-            <y:Point x="867.7917751426573" y="503.91864484474365"/>
+            <y:Point x="870.2484006209016" y="503.91864484474365"/>
           </y:Path>
           <y:LineStyle color="#339966" type="line" width="1.0"/>
           <y:Arrows source="none" target="none"/>
@@ -702,17 +702,15 @@ OAuth2<y:LabelModel><y:RotatedSliderEdgeLabelModel angle="0.0" autoRotationEnabl
     <edge id="e7" source="n3" target="n1::n21">
       <data key="d10">
         <y:PolyLineEdge>
-          <y:Path sx="0.34632004226750723" sy="-19.931994411423602" tx="-1.1650770298454063" ty="-0.1858563896917076">
-            <y:Point x="879.9153635294872" y="503.91864484474365"/>
-          </y:Path>
+          <y:Path sx="0.34632004226750723" sy="-19.931994411423602" tx="0.0" ty="0.0"/>
           <y:LineStyle color="#339966" type="line" width="1.0"/>
           <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" configuration="AutoFlippingLabel" distance="2.0" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" hasText="false" height="4.0" horizontalTextPosition="center" iconTextGap="4" modelName="custom" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" verticalTextPosition="bottom" visible="true" width="4.0" x="26.414932097808787" y="-1.1594772006940275">
+          <y:EdgeLabel alignment="center" configuration="AutoFlippingLabel" distance="2.0" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" hasText="false" height="4.0" horizontalTextPosition="center" iconTextGap="4" modelName="custom" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" verticalTextPosition="bottom" visible="true" width="4.0" x="27.440630865090384" y="0.21466002697195563">
             <y:LabelModel>
               <y:SmartEdgeLabelModel autoRotationEnabled="false" defaultAngle="0.0" defaultDistance="10.0"/>
             </y:LabelModel>
             <y:ModelParameter>
-              <y:SmartEdgeLabelModelParameter angle="0.0" distance="27.429282868310292" distanceToCenter="false" position="right" ratio="-7.565574503588111" segment="-1"/>
+              <y:SmartEdgeLabelModelParameter angle="0.0" distance="27.429282868310285" distanceToCenter="false" position="right" ratio="-2.306575463172363" segment="-1"/>
             </y:ModelParameter>
             <y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/>
           </y:EdgeLabel>
@@ -723,8 +721,8 @@ OAuth2<y:LabelModel><y:RotatedSliderEdgeLabelModel angle="0.0" autoRotationEnabl
     <edge id="e8" source="n4" target="n1::n21">
       <data key="d10">
         <y:PolyLineEdge>
-          <y:Path sx="-0.48976523906685543" sy="-18.463988011423567" tx="2.4435222799994563" ty="0.15489557815482158">
-            <y:Point x="883.523962839332" y="503.91864484474365"/>
+          <y:Path sx="-0.48976523906685543" sy="-18.463988011423567" tx="4.261598412403373" ty="0.8754177345151675">
+            <y:Point x="885.5098111317361" y="503.91864484474365"/>
           </y:Path>
           <y:LineStyle color="#339966" type="line" width="1.0"/>
           <y:Arrows source="none" target="none"/>
@@ -735,9 +733,9 @@ OAuth2<y:LabelModel><y:RotatedSliderEdgeLabelModel angle="0.0" autoRotationEnabl
     <edge id="e9" source="n5" target="n1::n21">
       <data key="d10">
         <y:PolyLineEdge>
-          <y:Path sx="0.0" sy="0.0" tx="7.407617966080693" ty="1.7484585890073845">
+          <y:Path sx="0.0" sy="0.0" tx="9.227654348403576" ty="1.9491595585150208">
             <y:Point x="1013.8259988813345" y="503.91864484474365"/>
-            <y:Point x="888.6558306854134" y="503.91864484474365"/>
+            <y:Point x="890.4758670677363" y="503.91864484474365"/>
           </y:Path>
           <y:LineStyle color="#339966" type="line" width="1.0"/>
           <y:Arrows source="none" target="none"/>
@@ -900,8 +898,8 @@ OAuth2<y:LabelModel><y:RotatedSliderEdgeLabelModel angle="0.0" autoRotationEnabl
     <edge id="e10" source="n2" target="n1::n21">
       <data key="d10">
         <y:PolyLineEdge>
-          <y:Path sx="0.7050532683341544" sy="-20.300578456167955" tx="-6.378549576675368" ty="3.417973792115049">
-            <y:Point x="874.8696631426574" y="503.91864484474365"/>
+          <y:Path sx="0.7050532683341544" sy="-20.300578456167955" tx="-5.975896392675395" ty="1.6807241025151143">
+            <y:Point x="875.2723163266573" y="503.91864484474365"/>
           </y:Path>
           <y:LineStyle color="#339966" type="line" width="1.0"/>
           <y:Arrows source="none" target="none"/>
