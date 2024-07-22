@@ -9,6 +9,16 @@ Plus qu'une application de suivi de mon budget, ce projet est un bac à sable po
 
 Les paragraphes ci dessous présentent (de bas en haut) toutes les évolutions de la solution depuis ses débuts en 2015
 
+## v21 : MicroServices Quarkus en serverless AWS, Front-end React 18
+
+![Deploiement21](img/14_deploiementServerless-Ms17-React-Quarkus_OAuth2.png)
+
+- la v21 est hébergée sur une solution full AWS.
+   - le front-end React 18.3 est stocké dans un bucket S3, et servit à l'utilisateur via CloudFront (et WAF)
+   - les microservices en back-end sont hébergées sous forme de fonctions Lambda, exécutés sur Quarkus 3.11.3
+   - la base de données est sur Atlas
+   - les tokens JWT échangés entre le front-end et le back-end sont validés (issuer, google app content) et la siganture est également validée à partir de [Google Certs](https://www.googleapis.com/oauth2/v1/certs)
+
 ## v19 : MicroServices Quarkus en serverless AWS, Front-end React 18
 
 ![Deploiement19](img/13_deploiementServerless-Ms17-React-Quarkus_OAuth2.png)
