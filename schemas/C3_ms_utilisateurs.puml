@@ -10,20 +10,24 @@ System_Boundary(C1-App, "Application Budgets"){
 
     Container_Boundary(C2-MSU, "Microservice Utilisateurs"){
         Component(componentMSUAPI, "API", "RESTeasy Reactive", "Application Provider Interface")
-        Component(componentMSUHexa, "Métier Utilisateurs", "Quarkus/Java 17  Mutiny Reactive", "Business")
+        Component(componentMSUHexa, "Métier Utilisateurs", "Quarkus/Java 21  Mutiny Reactive", "Business")
         Component(componentMSUSPI, "Utilisateurs\nDatabaseAdaptor", "MongoDB Panache", "Service Provider Interface")
-
+        Component(componentJWKSPI, "JwsSigningKeys\nDatabaseAdaptor", "MongoDB Panache", "Service Provider Interface")
+        Lay_R(componentMSUSPI, componentJWKSPI)
         Rel(componentMSUAPI, componentMSUHexa, "", "")
         Rel(componentMSUHexa, componentMSUSPI, "", "")
+        Rel(componentMSUAPI, componentJWKSPI, "JwtSecurityFilter", "validateJWT()")
     }
 
-    Rel(containerFront, componentMSUAPI, "Préférences\nutilisateurs", "HTTPS/REST + JWT id_token")
+    Rel(containerFront, componentMSUAPI, "Préférences\nutilisateurs", "HTTPS/REST + JWT")
 }
 
 
 System_Boundary(C1-BDD, "Persistance"){
     ContainerDb(nosqlU, "Parametrages Data Store", "MongoDB Atlas", "Stocke les préférences\nutilisateurs")
+    ContainerDb(nosqlJ, "JWKS Data Store", "MongoDB Atlas", "Stocke les \nJWKS de signature des tokens")
 
     Rel(componentMSUSPI, nosqlU, "Utilisateurs", "mongod")
+    Rel(componentJWKSPI, nosqlJ, "JWT Signing Keys", "mongod")
 }
 @enduml

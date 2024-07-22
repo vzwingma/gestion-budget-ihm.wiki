@@ -9,26 +9,30 @@ System_Boundary(C1-App, "Application Budgets"){
     }
 
     Container_Boundary(C2-MS, "Microservice Opérations"){
-        Container(containerMSB, "Opérations", "Quarkus 3.2", "µService Opérations")
+        Container(containerMSB, "Opérations", "Quarkus 3", "µService Opérations")
     }
 
     Container_Boundary(C2-MSC, "Microservice Comptes"){
         Component(componentMSCAPI, "API", "RESTeasy Reactive", "Application Provider Interface")
-        Component(componentMSCHexa, "Métier Comptes", "Quarkus/Java 17  Mutiny Reactive", "Business")
+        Component(componentMSCHexa, "Métier Comptes", "Quarkus/Java 21  Mutiny Reactive", "Business")
         Component(componentMSCSPI, "Comptes\nDatabaseAdaptor", "MongoDB Panache", "Service Provider Interface")
-
+        Component(componentJWKSPI, "JwsSigningKeys\nDatabaseAdaptor", "MongoDB Panache", "Service Provider Interface")
+        Lay_R(componentMSCSPI, componentJWKSPI)
         Rel(componentMSCAPI, componentMSCHexa, "", "")
         Rel(componentMSCHexa, componentMSCSPI, "", "")
+        Rel(componentMSCAPI, componentJWKSPI, "JwtSecurityFilter", "validateJWT()")
     }
 
-    Rel(containerFront, componentMSCAPI, "Comptes\nBancaires", "HTTPS/REST + JWT id_token + APIKey")
-    Rel(containerMSB, componentMSCAPI, "Comptes\nBancaires", "HTTPS/REST + JWT id_token + APIKey")
+    Rel(containerFront, componentMSCAPI, "Comptes\nBancaires", "HTTPS/REST + JWT + APIKey")
+    Rel(containerMSB, componentMSCAPI, "Comptes\nBancaires", "HTTPS/REST + JWT + APIKey")
 }
 
 
 System_Boundary(C1-BDD, "Persistance"){
     ContainerDb(nosqlC, "Parametrages Data Store", "MongoDB Atlas", "Stocke les comptes bancaires")
+    ContainerDb(nosqlJ, "JWKS Data Store", "MongoDB Atlas", "Stocke les \nJWKS de signature des tokens")
 
     Rel(componentMSCSPI, nosqlC, "Comptes\nbancaires", "mongod")
+    Rel(componentJWKSPI, nosqlJ, "JWT Signing Keys", "mongod")
 }
 @enduml

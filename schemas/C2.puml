@@ -12,10 +12,10 @@ System_Boundary(C1-App, "Application Budgets"){
     }
 
     Container_Boundary("C2-MS", "Microservices Back-end"){
-        Container(containerMSB, "Opérations", "Quarkus 3.2", "µService Opérations")
-        Container(containerMSC, "Comptes", "Quarkus 3.2", "µService Comptes")
-        Container(containerMSU, "Utilisateurs", "Quarkus 3.2", "µService Utilisateurs")
-        Container(containerMSP, "Paramétrages", "Quarkus 3.2", "µService Paramétrages")
+        Container(containerMSB, "Opérations", "Quarkus 3.11", "µService Opérations")
+        Container(containerMSC, "Comptes", "Quarkus 3.11", "µService Comptes")
+        Container(containerMSU, "Utilisateurs", "Quarkus 3.11", "µService Utilisateurs")
+        Container(containerMSP, "Paramétrages", "Quarkus 3.11", "µService Paramétrages")
     }
 
     Rel(containerFront, containerMSB, "Budgets\net opérations", "HTTPS/REST + JWT id_token")
@@ -32,14 +32,17 @@ System_Boundary(C1-BDD, "Persistance"){
     ContainerDb(nosqlC, "Comptes Data Store", "MongoDB Atlas", "Stocke les comptes")
     ContainerDb(nosqlU, "Utilisateurs Data Store", "MongoDB Atlas", "Stocke les utilisateurs")
     ContainerDb(nosqlP, "Parametrages Data Store", "MongoDB Atlas", "Stocke les paramétrages")
+    ContainerDb(nosqlJ, "SigningKeys Data Store", "MongoDB Atlas", "Stocke les clés JWKS")
 
-    Rel(containerMSB, nosqlB, "Budgets\netopération", "HTTPS/REST")
-    Rel(containerMSC, nosqlC, "Comptes\nbancaires", "HTTPS/REST")
-    Rel(containerMSU, nosqlU, "Utilisateurs", "HTTPS/REST")
-    Rel(containerMSP, nosqlP, "Catégories\opérations", "HTTPS/REST")
+    Rel(containerMSB, nosqlB, "Budgets\netopération", "mongod")
+    Rel(containerMSC, nosqlC, "Comptes\nbancaires", "mongod")
+    Rel(containerMSU, nosqlU, "Utilisateurs", "mongod")
+    Rel(containerMSP, nosqlP, "Catégories\opérations", "mongod")
+    Rel(containerMSP, nosqlJ, "Clés JWKS", "mongod")
 }
 
 System_Ext(oauth2, "Google", "OAUth2 Server")
     Rel(containerFront, oauth2, "Récupère\nid_token OAuth2", "HTTPS/REST")
+    Rel(containerMSP, oauth2, "Récupère le certificat\nde signature des JWT", "HTTPS/JWKS")
 
 @enduml
