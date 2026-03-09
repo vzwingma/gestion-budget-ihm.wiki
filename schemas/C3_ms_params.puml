@@ -5,7 +5,7 @@
 System_Boundary(C1-App, "Application Budgets"){
 
     Container_Boundary(C2-Front, "Front-end"){
-        Container(containerFront, "IHM", "React 18.2", "Front-end\nde l'application")
+        Container(containerFront, "IHM", "React 19.1", "Front-end\nde l'application")
     }
 
     Container_Boundary(C2-MS, "Microservice Opérations"){
@@ -14,7 +14,7 @@ System_Boundary(C1-App, "Application Budgets"){
 
     Container_Boundary(C2-MSP, "Microservice Parametrages"){
         Component(componentMSPAPI, "API", "RESTeasy Reactive", "Application Provider Interface")
-        Component(componentMSPHexa, "Métier Parametrages", "Quarkus/Java 17  Mutiny Reactive", "Business")
+        Component(componentMSPHexa, "Métier Parametrages", "Quarkus/Java 21  Mutiny Reactive", "Business")
         Component(componentMSPSPI, "Parametrages\nDatabaseAdaptor", "MongoDB Panache", "Service Provider Interface")
         Component(componentJWKSPI, "JwsSigningKeys\nDatabaseAdaptor", "MongoDB Panache", "Service Provider Interface")
         Lay_R(componentMSPSPI, componentJWKSPI)

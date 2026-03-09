@@ -7,15 +7,15 @@ Person(userAlias, "Utilisateur")
 System_Boundary(C1-App, "Application Budgets"){
 
     Container_Boundary("C2-Front", "Front-end"){
-        Container(containerFront, "IHM", "React 18.2", "Front-end\nde l'application")
+        Container(containerFront, "IHM", "React 19.1", "Front-end\nde l'application")
         Rel(userAlias, containerFront, "Label", "HTTPS/REST")
     }
 
     Container_Boundary("C2-MS", "Microservices Back-end"){
-        Container(containerMSB, "Opérations", "Quarkus 3.2", "µService Opérations")
-        Container(containerMSC, "Comptes", "Quarkus 3.2", "µService Comptes")
-        Container(containerMSU, "Utilisateurs", "Quarkus 3.2", "µService Utilisateurs")
-        Container(containerMSP, "Paramétrages", "Quarkus 3.2", "µService Paramétrages")
+        Container(containerMSB, "Opérations", "Quarkus 3.32", "µService Opérations")
+        Container(containerMSC, "Comptes", "Quarkus 3.32", "µService Comptes")
+        Container(containerMSU, "Utilisateurs", "Quarkus 3.32", "µService Utilisateurs")
+        Container(containerMSP, "Paramétrages", "Quarkus 3.32", "µService Paramétrages")
     }
 
     Rel(containerFront, containerMSB, "Budgets\net opérations", "HTTPS/REST + JWT + APIKey")
