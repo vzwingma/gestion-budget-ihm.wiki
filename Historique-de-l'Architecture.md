@@ -9,7 +9,7 @@ Plus qu'une application de suivi de mon budget, ce projet est un bac à sable po
 
 Les paragraphes ci dessous présentent (de bas en haut) toutes les évolutions de la solution depuis ses débuts en 2015
 
-## v24 : MicroServices Quarkus en serverless AWS, Front-end React 19
+## v24+ : MicroServices Quarkus en serverless AWS, Front-end React 19
 
 ![Deploiement24](img/14_deploiementServerless-Ms17-React-Quarkus_OAuth2.png)
 
