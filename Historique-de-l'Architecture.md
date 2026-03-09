@@ -9,6 +9,17 @@ Plus qu'une application de suivi de mon budget, ce projet est un bac à sable po
 
 Les paragraphes ci dessous présentent (de bas en haut) toutes les évolutions de la solution depuis ses débuts en 2015
 
+## v24 : MicroServices Quarkus en serverless AWS, Front-end React 19
+
+![Deploiement24](img/14_deploiementServerless-Ms17-React-Quarkus_OAuth2.png)
+
+- la v24 est hébergée sur la solution full AWS (architecture identique à la v21).
+   - le front-end **React 19.1** est stocké dans un bucket S3 et servi via CloudFront (et WAF)
+   - les microservices en back-end sont hébergés sous forme de fonctions Lambda, exécutés sur **Quarkus 3.32** en mode natif (GraalVM Mandrel)
+   - la base de données est sur Atlas (MongoDB)
+   - l'authentification est déléguée à Google via OpenID Connect ; les tokens JWT sont validés (issuer, signature) à partir des [Google Certs](https://www.googleapis.com/oauth2/v1/certs)
+   - côté IHM : migration vers React 19 (hooks, React.FC), Material-UI 7, React Router 7, react-oidc-context 3
+
 ## v21 : MicroServices Quarkus en serverless AWS, Front-end React 18
 
 ![Deploiement21](img/14_deploiementServerless-Ms17-React-Quarkus_OAuth2.png)
