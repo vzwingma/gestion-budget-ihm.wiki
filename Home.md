@@ -7,7 +7,8 @@ L'application est partagée en 2 parties :
     - Wiki : [ici](https://github.com/vzwingma/gestion-budget-serverless/wiki)
 
 ## Historique d'architecture
-- [Evolution de la solution](wiki/Historique-de-l'Architecture)
+- [Evolution de la solution](Historique-de-l'Architecture)
 
 ## Conception
 - [Conception globale](ConceptionIHM)
+- [Opérations sur AWS](Opérations-sur-AWS)

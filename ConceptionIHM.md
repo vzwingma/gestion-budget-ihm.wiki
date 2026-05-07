@@ -4,11 +4,13 @@
 
 | Catégorie | Technologie |
 |---|---|
-| Framework | React 19.1 (TypeScript) |
-| UI | Material-UI 7 (`@mui/material`) |
-| Routing | React Router 7 – `HashRouter` |
-| Authentification | `react-oidc-context` 3 – Google OpenID Connect |
-| Graphiques | Recharts 3 (`TreeMap`, `AreaChart`) |
+| Framework | React 19.1.1 (TypeScript strict) |
+| UI | `@mui/material` 9.x + `@mui/icons-material` 9.x |
+| Routing | `react-router-dom` 7.9.1 – `HashRouter` |
+| Authentification | `react-oidc-context` 3.3.0 – Google OpenID Connect |
+| Graphiques | `recharts` 3.2.1 (`TreeMap`, `AreaChart`) |
+| Notifications | `react-toastify` 11.0.5 |
+| UUID | `uuid` 14.0.0 |
 | Build | Create React App (`react-scripts`) + Webpack (prod) |
 | Tests | Jest + React Testing Library |
 | Qualité | ESLint, SonarCloud |
