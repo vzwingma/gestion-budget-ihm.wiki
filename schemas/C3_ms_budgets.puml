@@ -24,11 +24,11 @@ System_Boundary(C1-App, "Application Budgets"){
     }
 
     Container_Boundary(C2-MSC, "Microservice Comptes"){
-        Container(containerMSC, "Comptes", "Quarkus 3.35.x", "µService Budgets")
+        Container(containerMSC, "Comptes", "Quarkus 3.35.x", "µService Comptes")
     }
 
     Container_Boundary(C2-MSB, "Microservice Paramétrages"){
-        Container(containerMSP, "Paramétrages", "Quarkus 3.35.x", "µService Budgets")
+        Container(containerMSP, "Paramétrages", "Quarkus 3.35.x", "µService Paramétrages")
     }
     Rel(containerFront, componentMSUAPI, "Opérations", "HTTPS/REST + JWT + APIKey")
     Rel(componentMSCSPI, containerMSC, "Comptes", "HTTPS/REST + JWT + APIKey")
@@ -37,7 +37,7 @@ System_Boundary(C1-App, "Application Budgets"){
 
 
 System_Boundary(C1-BDD, "Persistance"){
-    ContainerDb(nosqlU, "Parametrages Data Store", "MongoDB Atlas", "Stocke les \nOpérations")
+    ContainerDb(nosqlU, "Opérations Data Store", "MongoDB Atlas", "Stocke les \nOpérations")
     ContainerDb(nosqlJ, "JWKS Data Store", "MongoDB Atlas", "Stocke les \nJWKS de signature des tokens")
 
     Rel(componentMSUSPI, nosqlU, "Opérations", "mongod")

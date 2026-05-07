@@ -24,7 +24,7 @@ System_Boundary(C1-App, "Application Budgets"){
 
 
 System_Boundary(C1-BDD, "Persistance"){
-    ContainerDb(nosqlU, "Parametrages Data Store", "MongoDB Atlas", "Stocke les préférences\nutilisateurs")
+    ContainerDb(nosqlU, "Utilisateurs Data Store", "MongoDB Atlas", "Stocke les préférences\nutilisateurs")
     ContainerDb(nosqlJ, "JWKS Data Store", "MongoDB Atlas", "Stocke les \nJWKS de signature des tokens")
 
     Rel(componentMSUSPI, nosqlU, "Utilisateurs", "mongod")

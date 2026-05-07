@@ -25,7 +25,7 @@ System_Boundary(C1-App, "Application Budgets"){
 }
 
 
-System_Ext(oauth2, "Google", "OAUth2 Server")
+System_Ext(oauth2, "Google", "OAuth2 Server")
     Rel(containerFront, oauth2, "Récupère\nid_token OAuth2", "HTTPS/REST")
 
 @enduml
