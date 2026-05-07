@@ -68,6 +68,8 @@ Utilisateur → React App → react-oidc-context → Google OAuth2
 
 # Diagrammes C4
 
+> Sources PlantUML : schemas/*.puml ; rendus PNG régénérés via scripts/generate-c4-png.ps1.
+
 ## C1 - Contexte
 
 ![Diagramme C1](schemas/C1/C1.png)
@@ -79,3 +81,4 @@ Utilisateur → React App → react-oidc-context → Google OAuth2
 ## C3 - Composant "IHM"
 
 ![Diagramme C3](schemas/C3_ihm/C3_ihm.png)
+
