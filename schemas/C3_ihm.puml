@@ -12,10 +12,10 @@ System_Boundary(C1-App, "Application Budgets"){
     }
 
     Container_Boundary("C2-MS", "Microservices Back-end"){
-        Container(containerMSB, "Opérations", "Quarkus 3.32", "µService Opérations")
-        Container(containerMSC, "Comptes", "Quarkus 3.32", "µService Comptes")
-        Container(containerMSU, "Utilisateurs", "Quarkus 3.32", "µService Utilisateurs")
-        Container(containerMSP, "Paramétrages", "Quarkus 3.32", "µService Paramétrages")
+        Container(containerMSB, "Opérations", "Quarkus 3.35.x", "µService Opérations")
+        Container(containerMSC, "Comptes", "Quarkus 3.35.x", "µService Comptes")
+        Container(containerMSU, "Utilisateurs", "Quarkus 3.35.x", "µService Utilisateurs")
+        Container(containerMSP, "Paramétrages", "Quarkus 3.35.x", "µService Paramétrages")
     }
 
     Rel(containerFront, containerMSB, "Budgets\net opérations", "HTTPS/REST + JWT + APIKey")
@@ -29,3 +29,4 @@ System_Ext(oauth2, "Google", "OAUth2 Server")
     Rel(containerFront, oauth2, "Récupère\nid_token OAuth2", "HTTPS/REST")
 
 @enduml
+
