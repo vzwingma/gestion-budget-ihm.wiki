@@ -1,5 +1,3 @@
-# Architecture React
-
 # Diagramme global
 
 ![Diagramme global](https://raw.githubusercontent.com/wiki/vzwingma/gestion-budget-ihm/schemas/diagram-ihm.png)
