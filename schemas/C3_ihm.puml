@@ -6,9 +6,24 @@ Person(userAlias, "Utilisateur")
 
 System_Boundary(C1-App, "Application Budgets"){
 
-    Container_Boundary("C2-Front", "Front-end"){
-        Container(containerFront, "IHM", "React 19.1", "Front-end\nde l'application")
-        Rel(userAlias, containerFront, "Label", "HTTPS/REST")
+    Container_Boundary("C2-Front", "Front-end React 19.3.1"){
+        Component(componentMain, "Main.tsx", "HashRouter + AuthProvider", "Racine : routes MainPage/Infos\nen React.lazy + Suspense")
+        Component(componentAuthSync, "AuthTokenSync\n+ useAuthTokenSync", "react-oidc-context", "Écoute addUserLoaded/addUserUnloaded\net synchronise le token (localStorage)")
+        Component(componentCtx, "BudgetContextProvider\n+ useBudgetContext", "React Context", "État global (hooks/)")
+        Component(componentUI, "Components", "React / MUI", "analyses, budgets, operations\n(BudgetPageShell, AnalyseTooltip partagés)")
+        Component(componentExt, "*.extservices.ts\n+ CallAndNotify.service", "TypeScript", "callAndNotify : appels + notifications")
+        Component(componentAuthSvc, "Auth.service", "TypeScript", "Stockage du token")
+        Component(componentHTTP, "ClientHTTP.service", "TypeScript", "Headers X-Api-Key + Bearer\n+ debug() (Debug.utils)")
+
+        Rel(userAlias, componentUI, "Utilise", "HTTPS")
+        Rel(componentMain, componentAuthSync, "Monte dans AuthProvider", "")
+        Rel(componentMain, componentCtx, "Monte", "")
+        Rel(componentMain, componentUI, "Routes (lazy)", "")
+        Rel(componentUI, componentCtx, "useBudgetContext", "")
+        Rel(componentUI, componentExt, "Appelle", "")
+        Rel(componentExt, componentHTTP, "Appelle", "")
+        Rel(componentAuthSync, componentAuthSvc, "Écrit le token", "")
+        Rel(componentHTTP, componentAuthSvc, "Lit le token", "")
     }
 
     Container_Boundary("C2-MS", "Microservices Back-end"){
@@ -18,15 +33,15 @@ System_Boundary(C1-App, "Application Budgets"){
         Container(containerMSP, "Paramétrages", "Quarkus 3.35.x", "µService Paramétrages")
     }
 
-    Rel(containerFront, containerMSB, "Budgets\net opérations", "HTTPS/REST + JWT + APIKey")
-    Rel(containerFront, containerMSC, "Comptes\nbancaires", "HTTPS/REST + JWT + APIKey")
-    Rel(containerFront, containerMSP, "Catégories\nd'opérations", "HTTPS/REST + JWT + APIKey")
-    Rel(containerFront, containerMSU, "Utilisateurs", "HTTPS/REST + JWT + APIKey")
+    Rel(componentHTTP, containerMSB, "Budgets\net opérations", "HTTPS/REST + JWT + APIKey")
+    Rel(componentHTTP, containerMSC, "Comptes\nbancaires", "HTTPS/REST + JWT + APIKey")
+    Rel(componentHTTP, containerMSP, "Catégories\nd'opérations", "HTTPS/REST + JWT + APIKey")
+    Rel(componentHTTP, containerMSU, "Utilisateurs", "HTTPS/REST + JWT + APIKey")
 }
 
 
 System_Ext(oauth2, "Google", "OAuth2 Server")
-    Rel(containerFront, oauth2, "Récupère\nid_token OAuth2", "HTTPS/REST")
+    Rel(componentMain, oauth2, "Récupère\nid_token OAuth2", "HTTPS/REST")
 
 @enduml
 

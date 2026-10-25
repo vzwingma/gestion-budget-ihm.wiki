@@ -19,6 +19,7 @@ Les paragraphes ci dessous présentent (de bas en haut) toutes les évolutions d
    - la base de données est sur Atlas (MongoDB)
    - l'authentification est déléguée à Google via OpenID Connect ; les tokens JWT sont validés (issuer, signature) à partir des [Google Certs](https://www.googleapis.com/oauth2/v1/certs)
    - côté IHM : migration vers React 19 (hooks, React.FC), **@mui/material 9.x**, **react-router-dom 7.9.1**, **react-oidc-context 3.3.0**
+   - côté IHM : socle Vite + Vitest ; revue d'architecture React (plan 005, lot 1) : dossier `hooks/` (`useAuthTokenSync`, `useBudgetContext`, `useFetch`), `AuthTokenSync` à la racine, `callAndNotify`, mode debug `VITE_CONFIG_DEBUG`, code splitting des routes (`React.lazy`/`Suspense`), `React.memo`/`useCallback` sur les listes, `BudgetPageShell`, `AnalyseTooltip` générique. `useFetch` : infra livrée, adoption par les composants restante (reste de T11)
 
 ## v21 : MicroServices Quarkus en serverless AWS, Front-end React 18
 
