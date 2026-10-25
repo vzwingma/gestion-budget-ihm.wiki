@@ -26,21 +26,22 @@ src/main/
 │   ├── budgets/         # Page budget, opérations courantes et récurrentes
 │   │   └── operations/
 │   │       ├── courantes/detail/   # CRUD d'une opération (actions/, subcomponents/)
-│   │       └── recurrentes/
+│   │       ├── recurrentes/
+│   │       └── shared/  # OperationRecurrenteDetailDateFin : composant partagé courantes / récurrentes
 │   │   └── shared/      # BudgetPageShell : squelette commun des pages Budget / Recurrents
 │   ├── mainpages/       # Layout principal + barre latérale de navigation
 │   ├── menuTopBar/      # Barre de navigation supérieure et profil utilisateur
 │   └── shared/          # Composants réutilisables transverses (dont AuthTokenSync, monté à la racine)
-├── hooks/               # Hooks custom : useAuthTokenSync, useBudgetContext, useFetch
+├── hooks/               # Hooks custom : useAuthTokenSync, useBudgetContext (+ useBudgetSelection, useCurrentBudget), useFetch
 ├── Models/              # Classes TypeScript de données + Context React
 │   ├── budgets/         # BudgetMensuel, LigneOperation, CompteBancaire, etc.
 │   ├── analyses/        # Modèles de filtres et de périodes d'analyse
-│   ├── contextProvider/ # BudgetContextProvider.tsx – état global de l'application
+│   ├── contextProvider/ # BudgetContextProvider.tsx – état global (contexte scindé : sélection / budget courant)
 │   └── profiles/        # ProfileUser
 ├── Services/
 │   ├── ClientHTTP.service.ts   # Client fetch avec injection X-Api-Key + Bearer JWT
 │   ├── Auth.service.ts         # Gestion du token OAuth stocké en session
-│   └── CallAndNotify.service.ts # callAndNotify : then/catch + log d'erreur + toast centralisés
+│   └── CallAndNotify.service.ts # callWithNotify (lectures, pour useFetch) / callAndNotify (actions) : log d'erreur + toast centralisés
 └── Utils/
     ├── AppTechEnums.constants.ts    # API_GW_ENUM (clé API Gateway), URLs des µServices
     ├── AppBusinessEnums.constants.ts # Enums métier : types, statuts, périodicités
@@ -54,9 +55,9 @@ src/main/
 - Tous les composants sont des **fonctions** typées `React.FC<Props>`.
 - Les interfaces de props sont centralisées dans `Components.props.ts`.
 - Chaque page décompose son UI en sous-composants : les actions dans `actions/`, les sous-vues dans `subcomponents/`.
-- L'état global (compte sélectionné, budget courant, opération en cours, catégories) vit dans `BudgetContextProvider`, consommé via le hook `useBudgetContext` (`hooks/`, ré-exporté par `BudgetContextProvider`).
-- Les hooks custom vivent dans `src/main/hooks/`. `useFetch(fetcher, deps)` retourne `{ data, loading, error, refetch }` : T11 du plan 006 = infra livrée, adoption par les 7 composants restante.
-- Les appels backend passent **tous** par `ClientHTTP.service.ts` (erreurs relancées avec `cause`). Les URL utilisent `{{}}` comme marqueur de substitution positionnelle pour les paramètres de chemin. Les `*.extservices.ts` utilisent `callAndNotify`.
+- L'état global vit dans `BudgetContextProvider`, **scindé en deux contextes** pour limiter les re-renders : `BudgetSelectionContext` (comptes, compte et date sélectionnés, catégories), lu via `useBudgetSelection()`, et `CurrentBudgetContext` (budget et opération courants), lu via `useCurrentBudget()`. `useBudgetContext()` reste l'agrégat des deux (à réserver aux composants qui lisent les deux moitiés). Hooks définis dans `hooks/useBudgetContext.ts`, ré-exportés par `BudgetContextProvider`.
+- Les hooks custom vivent dans `src/main/hooks/`. `useFetch(fetcher, deps)` retourne `{ data, loading, error, refetch }` et ignore les réponses périmées ; il est **adopté** par `Budget`, `Recurrents`, `AnalysesFiltrePeriode`, `Infos`, `MainPage`, `ProfileInfos` et `CompteItem`.
+- Les appels backend passent **tous** par `ClientHTTP.service.ts` (erreurs relancées avec `cause`). Les URL utilisent `{{}}` comme marqueur de substitution positionnelle pour les paramètres de chemin. Dans les `*.extservices.ts`, les lectures sont exposées en variantes Promise `fetch*` (`fetchComptes`, `fetchBudget`, `fetchCategories`, …) enveloppées par `callWithNotify` (log + toast + relance de l'erreur) et consommées par `useFetch` ; les actions et sauvegardes utilisent `callAndNotify` (callback).
 - Les variables d'environnement sont préfixées `VITE_*` et lues via `import.meta.env.*`. `VITE_CONFIG_DEBUG` (si renseigné) active les logs `debug()` ; pas de `console.log` direct (`no-console`).
 - Performance : routes `MainPage` et `Infos` chargées en code splitting (`React.lazy` + `Suspense` dans `Main.tsx`) ; `React.memo` sur les items de liste (`OperationItem`, `OperationRecurrenteItem`, `CompteItem`) avec handlers stabilisés par `useCallback`.
 - Les tooltips recharts des analyses partagent le composant générique `AnalyseTooltip`.
