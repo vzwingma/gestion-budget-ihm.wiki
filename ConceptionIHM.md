@@ -55,7 +55,7 @@ src/main/
 - Les interfaces de props sont centralisées dans `Components.props.ts`.
 - Chaque page décompose son UI en sous-composants : les actions dans `actions/`, les sous-vues dans `subcomponents/`.
 - L'état global (compte sélectionné, budget courant, opération en cours, catégories) vit dans `BudgetContextProvider`, consommé via le hook `useBudgetContext` (`hooks/`, ré-exporté par `BudgetContextProvider`).
-- Les hooks custom vivent dans `src/main/hooks/`. `useFetch(fetcher, deps)` retourne `{ data, loading, error, refetch }` : T11 du plan 005 = infra livrée, adoption par les 7 composants restante.
+- Les hooks custom vivent dans `src/main/hooks/`. `useFetch(fetcher, deps)` retourne `{ data, loading, error, refetch }` : T11 du plan 006 = infra livrée, adoption par les 7 composants restante.
 - Les appels backend passent **tous** par `ClientHTTP.service.ts` (erreurs relancées avec `cause`). Les URL utilisent `{{}}` comme marqueur de substitution positionnelle pour les paramètres de chemin. Les `*.extservices.ts` utilisent `callAndNotify`.
 - Les variables d'environnement sont préfixées `VITE_*` et lues via `import.meta.env.*`. `VITE_CONFIG_DEBUG` (si renseigné) active les logs `debug()` ; pas de `console.log` direct (`no-console`).
 - Performance : routes `MainPage` et `Infos` chargées en code splitting (`React.lazy` + `Suspense` dans `Main.tsx`) ; `React.memo` sur les items de liste (`OperationItem`, `OperationRecurrenteItem`, `CompteItem`) avec handlers stabilisés par `useCallback`.
