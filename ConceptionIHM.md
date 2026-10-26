@@ -25,14 +25,14 @@ src/main/
 │   ├── analyses/        # Pages et sous-composants de l'analyse budgétaire
 │   ├── budgets/         # Page budget, opérations courantes et récurrentes
 │   │   └── operations/
-│   │       ├── courantes/detail/   # CRUD d'une opération (actions/, subcomponents/)
+│   │       ├── courantes/detail/   # CRUD d'une opération : OperationDetailPage (orchestration), OperationDetailPage.controller.ts (fonctions pures), actions/, subcomponents/ (dont OperationDetail{Header,CategoriesSection,MensualiteSection,EtatSection,ActionsSection})
 │   │       ├── recurrentes/
 │   │       └── shared/  # OperationRecurrenteDetailDateFin : composant partagé courantes / récurrentes
 │   │   └── shared/      # BudgetPageShell : squelette commun des pages Budget / Recurrents
 │   ├── mainpages/       # Layout principal + barre latérale de navigation
 │   ├── menuTopBar/      # Barre de navigation supérieure et profil utilisateur
 │   └── shared/          # Composants réutilisables transverses (dont AuthTokenSync, monté à la racine)
-├── hooks/               # Hooks custom : useAuthTokenSync, useBudgetContext (+ useBudgetSelection, useCurrentBudget), useFetch
+├── hooks/               # Hooks custom : useAuthTokenSync, useBudgetContext (+ useBudgetSelection, useCurrentBudget), useFetch, useOperationEditForm (état d'édition d'une opération)
 ├── Models/              # Classes TypeScript de données + Context React
 │   ├── budgets/         # BudgetMensuel, LigneOperation, CompteBancaire, etc.
 │   ├── analyses/        # Modèles de filtres et de périodes d'analyse
@@ -61,6 +61,20 @@ src/main/
 - Les variables d'environnement sont préfixées `VITE_*` et lues via `import.meta.env.*`. `VITE_CONFIG_DEBUG` (si renseigné) active les logs `debug()` ; pas de `console.log` direct (`no-console`).
 - Performance : routes `MainPage` et `Infos` chargées en code splitting (`React.lazy` + `Suspense` dans `Main.tsx`) ; `React.memo` sur les items de liste (`OperationItem`, `OperationRecurrenteItem`, `CompteItem`) avec handlers stabilisés par `useCallback`.
 - Les tooltips recharts des analyses partagent le composant générique `AnalyseTooltip`.
+- **État d'édition immuable** : on ne mute jamais un state React ni l'opération du contexte (`currentOperation`) ; on copie (`{ ...x }`, `cloneOperation`). Le hook `useOperationEditForm` porte l'état de la page `OperationDetailPage` (`editForm`, `editOperation`, `errors`, `resetKey`) ; la logique de modification est dans des fonctions pures de `OperationDetailPage.controller.ts`.
+
+## Flux d'édition d'une opération
+
+```
+Saisie → handleClick / fonctions pures (fillOperationField, applyX…)
+       → editOperation (brouillon copié, currentOperation inchangée)
+       → validate (sur le brouillon)
+       → saveOperation(updated, budget, wrapper)
+            ├─ succès : onOperationChange → onOperationCommit → le brouillon devient currentOperation
+            └─ échec  : ni commit ni changement d'écran
+```
+
+En création, `handleDateOperationFromAction(date, etat)` transmet la date du jour ; `resetKey` remet le montant à zéro entre deux créations. Un montant non numérique (« abc ») ou ambigu (« 2 3 ») est refusé (« Le champ Montant est incorrect »). Limite connue : le calcul du montant (`processEquation`) utilise `new Function` (remplacement par un parseur arithmétique à planifier).
 
 ## Flux d'authentification
 
