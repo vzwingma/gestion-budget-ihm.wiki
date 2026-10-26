@@ -74,7 +74,7 @@ Saisie → handleClick / fonctions pures (fillOperationField, applyX…)
             └─ échec  : ni commit ni changement d'écran
 ```
 
-En création, `handleDateOperationFromAction(date, etat)` transmet la date du jour ; `resetKey` remet le montant à zéro entre deux créations. Un montant non numérique (« abc ») ou ambigu (« 2 3 ») est refusé (« Le champ Montant est incorrect »). Limite connue : le calcul du montant (`processEquation`) utilise `new Function` (remplacement par un parseur arithmétique à planifier).
+En création, `handleDateOperationFromAction(date, etat)` transmet la date du jour ; `resetKey` remet le montant à zéro entre deux créations. Un montant non numérique (« abc ») ou ambigu (« 2 3 ») est refusé (« Le champ Montant est incorrect »). Le calcul du montant (formule `+ - * / ( )`, décimaux `.` ou `,`) est évalué par `evaluateEquation` (`Utils/Equation.utils.ts`), un parseur arithmétique à descente récursive sans `eval` ni `new Function` ; garde-fous : 100 caractères max, imbrication de 10 niveaux max, division par zéro refusée. `%` et `**` ne sont pas acceptés.
 
 ## Flux d'authentification
 
