@@ -53,7 +53,7 @@ src/main/
 ## Conventions des composants
 
 - Tous les composants sont des **fonctions** typées `React.FC<Props>`.
-- Les interfaces de props sont centralisées dans `Components.props.ts`.
+- Les interfaces de props sont définies à côté du composant (`*.component.tsx`), ou dans un fichier `*.props.ts` voisin quand elles sont partagées au sein d'une feature (l'ancien fichier centralisé `Components.props.ts` n'est plus utilisé).
 - Chaque page décompose son UI en sous-composants : les actions dans `actions/`, les sous-vues dans `subcomponents/`.
 - L'état global vit dans `BudgetContextProvider`, **scindé en deux contextes** pour limiter les re-renders : `BudgetSelectionContext` (comptes, compte et date sélectionnés, catégories), lu via `useBudgetSelection()`, et `CurrentBudgetContext` (budget et opération courants), lu via `useCurrentBudget()`. `useBudgetContext()` reste l'agrégat des deux (à réserver aux composants qui lisent les deux moitiés). Hooks définis dans `hooks/useBudgetContext.ts`, ré-exportés par `BudgetContextProvider`.
 - Les hooks custom vivent dans `src/main/hooks/`. `useFetch(fetcher, deps)` retourne `{ data, loading, error, refetch }` et ignore les réponses périmées ; il est **adopté** par `Budget`, `Recurrents`, `AnalysesFiltrePeriode`, `Infos`, `MainPage`, `ProfileInfos` et `CompteItem`.
