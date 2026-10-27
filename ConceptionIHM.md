@@ -28,7 +28,7 @@ src/main/
 │   │       ├── courantes/detail/   # CRUD d'une opération : OperationDetailPage (orchestration), OperationDetailPage.controller.ts (fonctions pures), actions/, subcomponents/ (dont OperationDetail{Header,CategoriesSection,MensualiteSection,EtatSection,ActionsSection})
 │   │       ├── recurrentes/
 │   │       └── shared/  # OperationRecurrenteDetailDateFin : composant partagé courantes / récurrentes
-│   │   └── shared/      # BudgetPageShell : squelette commun des pages Budget / Recurrents
+│   │   └── shared/      # BudgetPageShell (squelette commun des pages Budget / Recurrents) + useBudgetPageData (hook des données communes)
 │   ├── mainpages/       # Layout principal + barre latérale de navigation
 │   ├── menuTopBar/      # Barre de navigation supérieure et profil utilisateur
 │   └── shared/          # Composants réutilisables transverses (dont AuthTokenSync, monté à la racine)
@@ -46,7 +46,8 @@ src/main/
     ├── AppTechEnums.constants.ts    # API_GW_ENUM (clé API Gateway), URLs des µServices
     ├── AppBusinessEnums.constants.ts # Enums métier : types, statuts, périodicités
     ├── Debug.utils.ts          # debug() : logs actifs si VITE_CONFIG_DEBUG est défini
-    ├── Date.utils.ts
+    ├── Date.utils.ts           # getLabelISOFromDate : yyyy-mm-dd en composantes locales
+    ├── Banque.utils.ts         # getBanqueIconSrc : icône de banque assainie (nom de fichier sûr, sinon /img/icon.webp)
     └── OperationData.utils.ts
 ```
 
@@ -55,11 +56,13 @@ src/main/
 - Tous les composants sont des **fonctions** typées `React.FC<Props>`.
 - Les interfaces de props sont définies à côté du composant (`*.component.tsx`), ou dans un fichier `*.props.ts` voisin quand elles sont partagées au sein d'une feature (l'ancien fichier centralisé `Components.props.ts` a été supprimé).
 - Chaque page décompose son UI en sous-composants : les actions dans `actions/`, les sous-vues dans `subcomponents/`.
-- L'état global vit dans `BudgetContextProvider`, **scindé en deux contextes** pour limiter les re-renders : `BudgetSelectionContext` (comptes, compte et date sélectionnés, catégories), lu via `useBudgetSelection()`, et `CurrentBudgetContext` (budget et opération courants), lu via `useCurrentBudget()`. `useBudgetContext()` reste l'agrégat des deux (à réserver aux composants qui lisent les deux moitiés). Hooks définis dans `hooks/useBudgetContext.ts`, ré-exportés par `BudgetContextProvider`.
+- L'état global vit dans `BudgetContextProvider`, **scindé en deux contextes** pour limiter les re-renders : `BudgetSelectionContext` (comptes, compte et date sélectionnés, catégories), lu via `useBudgetSelection()`, et `CurrentBudgetContext` (budget et opération courants), lu via `useCurrentBudget()`. `useBudgetContext()` reste l'agrégat des deux (à réserver aux composants qui lisent les deux moitiés : seuls `OperationDetailLibelle`, `OperationDetailCategoriesSection` et `OperationRecurrenteDetailPage` y restent). Hooks définis dans `hooks/useBudgetContext.ts`, ré-exportés par `BudgetContextProvider`.
 - Les hooks custom vivent dans `src/main/hooks/`. `useFetch(fetcher, deps)` retourne `{ data, loading, error, refetch }` et ignore les réponses périmées ; il est **adopté** par `Budget`, `Recurrents`, `AnalysesFiltrePeriode`, `Infos`, `MainPage`, `ProfileInfos` et `CompteItem`.
 - Les appels backend passent **tous** par `ClientHTTP.service.ts` (erreurs relancées avec `cause`). Les URL utilisent `{{}}` comme marqueur de substitution positionnelle pour les paramètres de chemin ; chaque paramètre est encodé (`encodeURIComponent`) avant substitution. Dans les `*.extservices.ts`, les lectures sont exposées en variantes Promise `fetch*` (`fetchComptes`, `fetchBudget`, `fetchCategories`, …) enveloppées par `callWithNotify` (log + toast + relance de l'erreur) et consommées par `useFetch` ; les actions et sauvegardes utilisent `callAndNotify` (callback).
 - Les variables d'environnement sont préfixées `VITE_*` et lues via `import.meta.env.*`. `VITE_CONFIG_DEBUG` (si renseigné) active les logs `debug()` ; pas de `console.log` direct (`no-console`).
 - Performance : routes `MainPage` et `Infos` chargées en code splitting (`React.lazy` + `Suspense` dans `Main.tsx`) ; `React.memo` sur les items de liste (`OperationItem`, `OperationRecurrenteItem`, `CompteItem`) avec handlers stabilisés par `useCallback`.
+- **Pages budget** : `BudgetPage` et `RecurrentsPage` sont des wrappers fins autour du hook `useBudgetPageData` (`Components/budgets/shared/`), qui porte le fetch du budget, le reset du contexte au changement de compte ou de date, l'injection du budget chargé (une seule fois par budget reçu), le regroupement des opérations et les droits utilisateur. Chaque wrapper garde son groupe d'actions.
+- **Icône de banque** : la valeur `itemIcon` renvoyée par l'API passe par `getBanqueIconSrc` (nom de fichier `[\w.-]+` sans `..`, sinon `/img/icon.webp`) avant d'être utilisée dans `<img src>`.
 - Les tooltips recharts des analyses partagent le composant générique `AnalyseTooltip`.
 - **État d'édition immuable** : on ne mute jamais un state React ni l'opération du contexte (`currentOperation`) ; on copie (`{ ...x }`, `cloneOperation`). Le hook `useOperationEditForm` (dans `Components/budgets/operations/courantes/detail/`, à côté de la page) porte l'état de la page `OperationDetailPage` (`editForm`, `editOperation`, `errors`, `resetKey`) ; la logique de modification est dans des fonctions pures de `OperationDetailPage.controller.ts`.
 
